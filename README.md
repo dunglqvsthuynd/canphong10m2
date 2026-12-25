@@ -2,6 +2,8 @@
 
 **Checkpoint đang làm:** xem [TIEN-DO.md](TIEN-DO.md) và [ghi chép chơi thử Paper Bride 3 trên TECNO](docs/PAPER-BRIDE-REFERENCE.md). Bản 1.2 đã chạy được; đợt chỉnh UI tiếp theo theo tham chiếu chưa triển khai xong.
 
+**Bàn giao triển khai 1.3:** [đặc tả](docs/UI-INTERACTION-SPEC.md) · [kế hoạch chi tiết T0–T11](docs/superpowers/plans/2026-12-25-contextual-gameplay-ui.md) · [ảnh mẫu thực tế](docs/screenshots/paper-bride-3/README.md). Bắt đầu từ T0; từng task có đầu ra, test và tiêu chí nghiệm thu.
+
 Một game kinh dị giải đố tiếng Việt, kể trọn câu chuyện qua **5 chương, 6 địa điểm, 7 câu đố và 3 kết cục**. An trở về khu trọ sau cuộc gọi từ người chị đã mất tích mười năm. Muốn đưa chị ra khỏi đêm lặp lại, An phải tìm lại cả tên chị lẫn sự thật bị che giấu.
 
 ## Chơi ngay

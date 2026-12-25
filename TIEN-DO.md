@@ -2,6 +2,14 @@
 
 Cập nhật: **25/12/2026**. Đọc file này trước khi tiếp tục công việc.
 
+## Kế hoạch triển khai chi tiết đã bàn giao
+
+- [Đặc tả UI/tương tác 1.3](docs/UI-INTERACTION-SPEC.md): quy tắc chạm, cận cảnh, nhận đồ, Back, save, mỹ thuật và âm thanh.
+- [Kế hoạch T0–T11](docs/superpowers/plans/2026-12-25-contextual-gameplay-ui.md): thứ tự thực hiện, tệp/API, test, ma trận 33 object/7 puzzle và các cổng G1–G4.
+- [13 ảnh Paper Bride chụp trên TECNO](docs/screenshots/paper-bride-3/README.md) và [3 ảnh baseline game mình](docs/screenshots/nguoi-o-lai-1.2/README.md).
+- **Chưa bắt đầu thực thi T0–T11.** Commit kế hoạch chỉ chứa tài liệu/ảnh; không được coi là UI 1.3 đã xong.
+- **Bước làm tiếp:** bắt đầu T0, rồi T1. Không cần tiếp tục chơi hết game tham chiếu hoặc xin lại quyền sửa/test/cài cập nhật đã có.
+
 ## Đã làm và kiểm tra
 
 - Game hiện tại: **Căn phòng 10m² — Người ở lại 1.2.0**, Godot 4.8, màn chính `scenes/mystery.tscn`.
@@ -44,6 +52,6 @@ Dòng trên ghi giới hạn bằng chứng, không phải yêu cầu phải ch�
 
 - Chỉ thao tác/cài trên **TECNO LH7n**; không cài lên Samsung hoặc Sony.
 - Không xóa save hoặc gỡ game Người ở lại. Dùng cài cập nhật cùng package/khóa ký.
-- Không đưa XAPK, tài nguyên hoặc ảnh Paper Bride vào game/repo. Chúng ở `reference/`, đã ignore cả Git và Godot/export.
+- Không đưa XAPK hoặc tài nguyên giải nén Paper Bride vào game/repo. Capture thô ở `reference/` bị ignore; ảnh chọn theo yêu cầu người dùng được commit trong `docs/screenshots/`, chỉ phục vụ tài liệu và bị loại khỏi build.
 - Không tuyên bố đã chơi hết hoặc reverse được mã gameplay. Chi tiết phần đã quan sát và chưa xác nhận nằm trong tài liệu tham chiếu.
 - Repo người dùng chỉ định: `https://github.com/dunglqvsthuynd/canphong10m2.git`, nhánh `main`.

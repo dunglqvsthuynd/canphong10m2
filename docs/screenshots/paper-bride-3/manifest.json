@@ -1,0 +1,70 @@
+{
+  "purpose": "User-requested UI/gameplay reference; not shipped in game",
+  "screenshots": [
+    {
+      "file": "07-ready.png",
+      "sha256": "eea7b779f00a38877c2db80a55bb7df3acb4a9f5545c5e18c6b83a8e59a3c1c1",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "10-story.png",
+      "sha256": "c7c87972eb3e0b924a7ed056e241998df622068ecfb8dc7be3684321bb9e8099",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "14-river.png",
+      "sha256": "3af2e2ba4c0225913f4493cfa51965bb3024291e19cddbdacfbc4c0de255a481",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "16-item-hint.png",
+      "sha256": "67c9cce132d232ec954c75bec9a26ef635fd3adca9e406cf941fe66f062e74b5",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "17-inventory.png",
+      "sha256": "f8f8c6427b01ebd671bba0dcefec3b1d3655370669b04067da22bb6fdda576e1",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "20-selected.png",
+      "sha256": "37ffea02e8608579c09e09b9f083c067c04c5c173970f0ebf75a704cd51e4599",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "21-use-2.png",
+      "sha256": "9964931c803ba7544b0539eec4981b0d99dabfcfd15eeee789d7ff7fb91c9ecb",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "36-menu-check.png",
+      "sha256": "203aa68fb1719f96096750e27d43c5bc2ce103f835d284306cc732d99f687d98",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "37-calendar.png",
+      "sha256": "eecaf5d639af007a206e34d24a37eab7fb887af2fdfdd011fb13ee7f1c92bc03",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "38-drawer.png",
+      "sha256": "6ee325f226d0d7041ceebf74f7ac5b4d0c8f6b41fc8ada98946faa4ddf249785",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "41-cabinet-open.png",
+      "sha256": "195614928abd5d8042a6eabb38788012241cacd44996bdc58daca922d5cb3d31",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "42-doll.png",
+      "sha256": "90c8cba24a7ef444349a47ab8a72aa7858d19695794dc11f13057fb2d1341dc2",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    },
+    {
+      "file": "43-lock-detail.png",
+      "sha256": "0ec7ae8c128d4e14975cea29a63e13c519c4cd3b14e055c0b76b6c8b53653ea2",
+      "source": "TECNO LH7n; com.funnygames.zjy3hw 1.6.2 / 10602; 2026-12-25"
+    }
+  ]
+}

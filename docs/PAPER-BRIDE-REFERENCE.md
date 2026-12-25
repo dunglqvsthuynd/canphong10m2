@@ -15,7 +15,7 @@ Người dùng yêu cầu cài và chơi trực tiếp trên máy, không chỉ 
 - Package: `com.funnygames.zjy3hw`, phiên bản 1.6.2/code 10602.
 - Đã cài base APK và ba split arm64/en/mdpi lên **TECNO LH7n, 1080×2460**.
 - Ban đầu thiếu tài nguyên, Play tải gói 119 MB bị đứng. Người dùng tự tải xong và báo tiếp tục. Sau đó đã vào và chơi được game thực tế.
-- XAPK, APK, ảnh chụp và các tệp phân tích cục bộ nằm trong `reference/paper-bride-3/`. Thư mục này bị loại khỏi Git, Godot import và bản xuất. Không đưa tài nguyên Paper Bride vào game.
+- XAPK, APK và capture thô nằm trong `reference/paper-bride-3/`, bị loại khỏi Git, Godot import và bản xuất. Theo yêu cầu bàn giao mới, [13 ảnh thực tế đã chọn](screenshots/paper-bride-3/README.md) được sao chép vào `docs/screenshots/` để commit; toàn bộ `docs/*` vẫn bị loại khỏi build. Không đưa tài nguyên Paper Bride vào game.
 
 ## 3. Đã thực sự chơi đến đâu
 
@@ -71,7 +71,7 @@ Menu cài đặt và thẻ vật phẩm là panel riêng: nền giấy/vải cũ
 
 ## 5. Nhật ký bằng chứng cục bộ
 
-Các ảnh dưới đây nằm trong `reference/paper-bride-3/runtime/`, chỉ lưu ở máy làm việc; không nhúng ảnh của game tham chiếu vào bản phát hành hay repo.
+Capture gốc nằm trong `reference/paper-bride-3/runtime/`. Một phần ảnh trong bảng được chọn để lưu tại [gallery trong repo](screenshots/paper-bride-3/README.md), kèm chú thích và SHA-256. Ảnh chỉ dùng cho tài liệu, không nhúng vào bản game.
 
 | Nhóm | Ảnh | Điều được xác nhận |
 | --- | --- | --- |
@@ -102,6 +102,8 @@ REA MCP không có trong phiên. REA CLI thử chạy nhưng không khởi độ
 | Mã khóa | Bảng nút chung và nút kiểm tra | Điều khiển gắn vào hình của từng khóa/câu đố. |
 
 ## 7. Kế hoạch tiếp theo — chưa triển khai
+
+Đã có [đặc tả chốt hành vi](UI-INTERACTION-SPEC.md) và [kế hoạch T0–T11](superpowers/plans/2026-12-25-contextual-gameplay-ui.md), gồm tệp cần sửa, API, test, ma trận đồ vật/câu đố và các gate nghiệm thu. Dùng kế hoạch đó khi bắt đầu triển khai.
 
 Người dùng đã làm rõ: **không cần chơi hết; chơi để biết cách game vận hành rồi áp dụng**. Vòng chơi thử hiện tại đủ để bắt đầu các thay đổi dưới đây. Không coi việc chưa hoàn thành Chương I là lý do trì hoãn triển khai.
 
