@@ -4,11 +4,14 @@ Cập nhật: **25/12/2026**. Đọc file này trước khi tiếp tục công v
 
 ## Kế hoạch triển khai chi tiết đã bàn giao
 
+- [x] Hoàn tất đặc tả UI/tương tác 1.3, kế hoạch T0–T11 và ma trận kiểm chứng.
+- [x] Đưa 13 ảnh tham chiếu chụp trên TECNO cùng chú thích/hash và 3 ảnh baseline game vào repo.
+- [x] Kiểm tra liên kết tài liệu, ảnh và nội dung bàn giao; commit và push lên `main`.
 - [Đặc tả UI/tương tác 1.3](docs/UI-INTERACTION-SPEC.md): quy tắc chạm, cận cảnh, nhận đồ, Back, save, mỹ thuật và âm thanh.
 - [Kế hoạch T0–T11](docs/superpowers/plans/2026-12-25-contextual-gameplay-ui.md): thứ tự thực hiện, tệp/API, test, ma trận 33 object/7 puzzle và các cổng G1–G4.
 - [13 ảnh Paper Bride chụp trên TECNO](docs/screenshots/paper-bride-3/README.md) và [3 ảnh baseline game mình](docs/screenshots/nguoi-o-lai-1.2/README.md).
-- **Chưa bắt đầu thực thi T0–T11.** Commit kế hoạch chỉ chứa tài liệu/ảnh; không được coi là UI 1.3 đã xong.
-- **Bước làm tiếp:** bắt đầu T0, rồi T1. Không cần tiếp tục chơi hết game tham chiếu hoặc xin lại quyền sửa/test/cài cập nhật đã có.
+- **T0–T11 chưa bắt đầu.** Các dấu hoàn thành phía trên chỉ áp dụng cho nghiên cứu và bàn giao tài liệu/ảnh; UI 1.3 chưa được triển khai.
+- **Bước làm tiếp:** bắt đầu T0, rồi T1. Nghiên cứu Paper Bride đã đủ theo phạm vi người dùng yêu cầu; không cần chơi hết game tham chiếu trước khi áp dụng.
 
 ## Đã làm và kiểm tra
 
@@ -18,18 +21,21 @@ Cập nhật: **25/12/2026**. Đọc file này trước khi tiếp tục công v
 - Kiểm tra gần nhất của bản 1.2: logic 258/0 lỗi; hình học/hoạt cảnh 46/0 lỗi; UI thường 34 ảnh/0 lỗi, cảm ứng/chữ lớn/giảm chuyển động 22 ảnh/0 lỗi; ba kết cục đi hết.
 - Bản Windows/APK ở `export/`, không commit các bản build vào Git. Cách xuất lại ở README.
 
-## Đang làm — cần tiếp tục
+## Nghiên cứu Paper Bride — hoàn tất theo phạm vi đã thống nhất
 
 Người dùng thấy vị trí và thao tác vẫn chưa giống cách chơi mong muốn. Đã yêu cầu dùng Paper Bride 3 làm tham chiếu, cài lên máy và **chơi thực tế** cả UI lẫn cách dùng đồ.
 
 - [x] Cài bản tham chiếu 1.6.2 lên TECNO; người dùng đã tự tải xong tài nguyên.
 - [x] Chơi qua phần ván/xe sa lầy, vào Chương I; thử thẻ vật phẩm, gợi ý, chọn đồ, dùng đồ, cận cảnh, menu, lịch, mở tủ và xem búp bê/khóa.
 - [x] Viết ghi chép chi tiết: [docs/PAPER-BRIDE-REFERENCE.md](docs/PAPER-BRIDE-REFERENCE.md).
-- [x] Người dùng xác nhận chỉ cần chơi để hiểu và áp dụng, **không cần chơi hết game tham chiếu**. Phần thử hiện có đủ để bắt đầu vòng chỉnh UI đầu tiên; ưu tiên triển khai, không tiếp tục chơi dài chỉ để hoàn thành chương.
-- [ ] Chưa giải xong ổ khóa đầu, chưa chơi hết Chương I hoặc các chương sau.
+- [x] Chốt phạm vi: chơi đủ để hiểu và áp dụng, **không cần chơi hết game tham chiếu**; phần đã quan sát đủ để bắt đầu vòng chỉnh UI.
 
-Dòng trên ghi giới hạn bằng chứng, không phải yêu cầu phải chơi tiếp trước khi làm UI.
-- [ ] Chưa triển khai bản UI tiếp theo sau khi chơi tham chiếu. Bản 1.2 vẫn mở màn hoạt cảnh riêng; đây chính là phần phải đổi.
+Giới hạn bằng chứng: đã dừng ở ổ khóa sáu số đầu tiên; chưa hoàn thành Chương I/các chương sau và không khẳng định đã khảo sát các cơ chế chưa chơi tới. Việc học mẫu theo yêu cầu đã xong, không phải việc phải tiếp tục trước khi làm UI.
+
+## UI 1.3 — chưa triển khai
+
+- [ ] Chưa bắt đầu T0–T11 trong [kế hoạch chi tiết](docs/superpowers/plans/2026-12-25-contextual-gameplay-ui.md).
+- [ ] Bản 1.2 vẫn dùng màn hoạt cảnh riêng; các thay đổi UI/tương tác trong đặc tả chưa được làm.
 
 ## Việc tiếp theo theo ưu tiên
 
