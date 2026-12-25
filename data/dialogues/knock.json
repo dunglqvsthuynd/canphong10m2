@@ -1,0 +1,15 @@
+{"nodes": {
+	"start": {"tone": "kinh_di", "light": false, "pose": "lie", "text": "Cốc, cốc, cốc.\n\nAn mở mắt. Trong phòng tối om, không biết là mấy giờ.", "next": "voice"},
+	"voice": {"tone": "buon", "pose": "lie", "speaker": "Chú trông trọ", "text": "“An ơi? Mấy bữa nay chú không thấy con. Con có trong đó không?”", "variants": [
+		{"if": [["cat.where", "==", "helper"]], "text": "“An ơi? Bà Sáu hỏi sao mấy bữa không thấy con. Con mèo cứ nhìn lên cầu thang. Con có trong đó không?”"}
+	], "next": "still"},
+	"still": {"tone": "kinh_di", "pose": "lie", "text": "An nín thở. Từ nệm ra tới cửa là bốn bước chân. Tối nay nó xa hơn thế nhiều.\n\n(Có thể sẽ không ai gõ thêm lần nữa.)", "choices": [
+		{"text": "Đứng dậy. Mở cửa.", "next": "open", "effects": [["put", "shut", 10], ["put", "knocked", false], ["open", 1], ["stress", -8], ["mem", "knock", "Có lần An suýt không mở cửa. Rồi An đã mở."]]},
+		{"text": "“Con ổn ạ.” Nói vọng qua cửa.", "next": "fine", "effects": [["close", 1], ["put", "flags.knock", "fine"]]},
+		{"text": "Nằm im, đợi tiếng bước chân đi", "next": "silent", "effects": [["close", 3], ["put", "flags.knock", "silent"]]}
+	]},
+	"open": {"tone": "vui", "light": true, "text": "Ánh đèn hành lang chói quá. Chú trông trọ nhìn An, nhìn căn phòng sau lưng An, rồi chỉ giơ lên một cái cà mèn.\n“Cháo. Còn nóng. Ăn xong để ngoài cửa chú lấy.”", "next": "open2"},
+	"open2": {"tone": "vui", "text": "Chú không hỏi gì thêm. An cầm cà mèn bằng cả hai tay. Lâu lắm rồi mới có thứ gì ấm như vậy.\n\nCửa vẫn để hé."},
+	"fine": {"tone": "kinh_di", "pose": "lie", "text": "Bên ngoài im một lúc.\n“Ờ. Có gì thì kêu chú.”\n\nGiọng An nghe lạ hoắc, như của người khác.\n\n(Cánh cửa vẫn đang khép.)"},
+	"silent": {"tone": "kinh_di", "pose": "lie", "text": "Bước chân dừng ở đầu cầu thang. Đợi. Rồi đi xuống.\n\nAn thở ra. Đáng lẽ phải thấy nhẹ người.\n\n(Cánh cửa vẫn đang khép.)"}
+}}

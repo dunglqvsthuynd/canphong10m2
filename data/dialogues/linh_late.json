@@ -1,0 +1,7 @@
+{"nodes": {
+	"start": {"pose": "phone", "text": "Con trỏ nhấp nháy trong ô trả lời.", "choices": [
+		{"text": "“Dạ em cảm ơn chị.”", "next": "ok", "effects": [["open", 1], ["put", "flags.linh_reply", "thanks"], ["reply", "linh", "Dạ em cảm ơn chị."], ["msg", "linh", "Ok em. Cuối tuần vui nha."]]},
+		{"text": "Để thứ hai vậy"}
+	]},
+	"ok": {"speaker": "Chị Linh", "pose": "phone", "text": "“Ok em. Cuối tuần vui nha.”"}
+}}

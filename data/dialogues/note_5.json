@@ -1,0 +1,23 @@
+{
+	"title": "Tờ thứ năm",
+	"nodes": {
+		"start": {"text": "Im một lúc. Rồi từ bên kia tường có tiếng đáp: hai, một, hai.", "next": "door", "effects": [["put", "flags.note", 5]]},
+		"door": {"pose": "door", "speaker": "Chị nhà bên", "text": "“Cuối cùng cũng có người gõ.” Chị đứng ngoài hành lang, tay cầm một tờ giấy gấp tư. “Người trước em mất tám hôm.”", "choices": [
+			{"text": "“T. là ai vậy chị?”", "next": "who", "effects": [["open", 1]]},
+			{"text": "“Tờ dưới khe cửa là chị nhét ạ?”", "next": "how", "effects": [["open", 1]]},
+			{"text": "“Dạ… em cảm ơn chị.”", "next": "thanks"}
+		]},
+		"who": {"pose": "door", "speaker": "Chị nhà bên", "text": "“Ký sao chị gọi vậy, hỏi mãi có nói đâu. Ở đây ba năm, rồi đi làm xa. Dặn chị ai vào sau thì nhét cho một tờ, đừng đưa hết, đưa hết người ta sợ.”", "next": "stairs"},
+		"how": {"pose": "door", "speaker": "Chị nhà bên", "text": "“Chị nhét mỗi tờ đầu. Mấy tờ kia nằm sẵn trong phòng từ trước khi em tới.” Chị nghĩ một chút. “Có người hai tháng chưa tìm ra viên gạch.”", "next": "stairs"},
+		"thanks": {"pose": "door", "speaker": "Chị nhà bên", "text": "“Ừ. Cầm chìa khóa xuống gầm cầu thang đi.” Chị không hỏi gì thêm, để lại tờ giấy trên tay An rồi về phòng.", "next": "stairs"},
+		"stairs": {"bg": "stairs", "text": "Dưới gầm cầu thang có một cái tủ gỗ. Chìa khóa chỉ đỏ vừa khít. Bên trong là một chồng giấy gấp tư. Chín người, chín nét chữ. Ai từng ở phòng này cũng để lại một tờ.", "next": "write"},
+		"write": {"bg": "stairs", "text": "“Đừng mua quạt nhỏ.” “Tháng thứ hai dễ hơn tháng đầu.” “Mì ở quán số 9 cho nhiều hành.” An đọc hết, đứng luôn ở cầu thang. Trong tủ còn một xấp giấy trắng.", "choices": [
+			{"text": "Viết một tờ thật lòng", "next": "true", "effects": [["open", 1], ["add", "flags.honest", 1], ["stress", -8], ["put", "flags.t_end", "true"], ["mem", "t_note", "Tờ giấy thứ mười trong cái tủ dưới gầm cầu thang."]]},
+			{"text": "Viết một tờ cho vui", "next": "joke", "effects": [["open", 1], ["stress", -8], ["put", "flags.t_end", "joke"], ["mem", "t_note", "Tờ giấy thứ mười trong cái tủ dưới gầm cầu thang."]]},
+			{"text": "Chỉ đọc, chưa viết", "next": "only", "effects": [["stress", -6], ["put", "flags.t_end", "read"], ["mem", "t_note", "Cái tủ dưới gầm cầu thang, và chín người từng ở phòng này."]]}
+		]},
+		"true": {"bg": "stairs", "text": "“Mấy tối đầu dài lắm. Nấu gì đó đi, cháy cũng được.”\nAn gấp tư tờ giấy, đặt lên trên cùng."},
+		"joke": {"bg": "stairs", "text": "“Kệ bếp nghiêng bên phải. Đừng cãi nhau với nó.”\nAn gấp tư tờ giấy, đặt lên trên cùng, ngay trên tờ dặn đừng mua quạt nhỏ."},
+		"only": {"bg": "stairs", "text": "An xếp chồng giấy lại như cũ. Tủ vẫn còn chỗ, giấy trắng cũng còn. Không ai ghi hạn ở đâu cả."}
+	}
+}

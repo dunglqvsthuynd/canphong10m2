@@ -1,0 +1,14 @@
+{
+	"title": "Tờ thứ hai",
+	"nodes": {
+		"start": {"pose": "cook", "text": "Kệ gỗ đóng lệch, hũ muối lại trôi về bên phải. An nhấc nó lên. Sau kệ có một dải giấy, băng keo đã ố vàng.", "next": "read"},
+		"read": {"pose": "cook", "speaker": "Mẩu giấy", "text": "“Cháy nồi: ngâm nước, đừng khóc. Hết muối: gõ nhà bên. Nhà bên hết muối: họ sẽ gõ mình.\nTờ sau nằm dưới đất. Dọn được một góc thì thấy viên gạch bênh.\nT.”", "choices": [
+			{"text": "Viết thêm một dòng bên dưới", "next": "line", "effects": [["put", "flags.t_line", true], ["stress", -2], ["put", "flags.note", 2]]},
+			{"text": "Đẩy cái kệ cho ngay lại", "next": "shelf", "effects": [["put", "flags.note", 2]]},
+			{"text": "Nhìn sang cái nồi", "next": "pot", "effects": [["put", "flags.note", 2]]}
+		]},
+		"line": {"pose": "cook", "text": "“Mì trứng: canh lửa vừa.” Chữ An nằm dưới chữ T., hơi nhỏ hơn. Nhìn như hai người đang nói chuyện."},
+		"shelf": {"pose": "cook", "text": "Được ba giây. Hũ muối lại trôi. Chắc T. cũng từng thử."},
+		"pot": {"pose": "cook", "text": "Đáy nồi có một vết đen cũ, tròn như đồng xu. Vết này có từ trước khi An dọn tới. Giờ thì biết của ai rồi.", "variants": [{"if": [["flags.burnt", "==", true]], "text": "Cái nồi hôm trước cháy vẫn còn ngâm trong bồn. An nhìn tờ giấy, nhìn cái nồi. Người này biết hơi nhiều."}, {"text": "Đáy nồi có một vết đen cũ, tròn như đồng xu. Vết này có từ trước khi An dọn tới. Giờ thì biết của ai rồi."}]}
+	}
+}

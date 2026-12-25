@@ -1,0 +1,53 @@
+{
+	"title": "Khoảng cách vừa đủ",
+	"weekday": "Thứ ba",
+	"weather": "cloudy",
+	"weather_text": "mưa đã tạnh, còn mây",
+	"effects": [["stress", 7]],
+	"nodes": {
+		"start": {"text": "Cả ngày An trả lời điện thoại thay cho một người nghỉ ốm. Về tới nơi, câu “dạ, em xin nghe” vẫn còn chạy trong đầu.", "next": [{"if": [["cat.where", "==", "room"]], "to": "room"}, {"if": [["cat.where", "==", "porch"]], "to": "porch"}, {"to": "helper"}]},
+		"room": {"text": "Phòng im. An cúi xuống: vẫn hai đốm mắt dưới gầm bàn, lùi sâu hơn hôm qua một chút. Đĩa đồ ăn để sáng nay đã vơi một nửa.", "choices": [
+			{"text": "Thay bát nước rồi lùi ra", "next": "r_water", "effects": [["add", "cat.trust", 2]]},
+			{"text": "Ngồi đọc sách ở đầu kia phòng", "next": "r_read", "effects": [["add", "cat.trust", 2], ["stress", -3]]},
+			{"text": "Gọi khẽ một tiếng, để nó tự quyết", "next": "r_call", "effects": [["add", "cat.trust", 1]]}
+		]},
+		"r_water": {"text": "An đặt bát xuống, quay lưng đi rửa tay. Sau lưng có tiếng nước lách tách. An rửa tay lâu hơn cần thiết để nó uống cho xong.", "next": "eve"},
+		"r_read": {"text": "Hết một chương thì có cái mũi thò ra khỏi gầm bàn. An lật trang thật chậm. Cái mũi ở lại thêm hai trang nữa.", "next": "eve"},
+		"r_call": {"mini": {"kind": "coax", "title": "Gọi khẽ một tiếng"}, "speaker": "An", "text": "“Mướp ơi.”\nMột bên tai xoay lại. Chỉ một bên. An coi đó là câu trả lời, và không gọi thêm.", "next": "eve"},
+		"porch": {"bg": "porch", "text": "Hộp giấy có vết lõm tròn, cái đĩa sạch trơn. Mướp ngồi cách cửa đúng năm viên gạch. Hôm qua là bảy.", "choices": [
+			{"text": "Đặt đĩa mới, lùi vào trong", "next": "p_food", "effects": [["add", "cat.trust", 2]]},
+			{"text": "Ngồi trong ngưỡng cửa, không nói gì", "next": "p_sit", "effects": [["add", "cat.trust", 2], ["stress", -3]]},
+			{"text": "Mở rộng cửa, để nó tự vào", "next": "p_in", "effects": [["cat_in"]]}
+		]},
+		"p_food": {"bg": "porch", "text": "Nó đợi An lùi ba bước mới tới. An lùi thêm bước thứ tư cho chắc.", "next": "eve"},
+		"p_sit": {"bg": "porch", "text": "Hai bên nhìn cùng một khoảng sân ướt. Có người đi ngang hỏi mèo nhà em hả. An lắc đầu, rồi gật nửa cái.", "next": "eve"},
+		"p_in": {"mini": {"kind": "coax", "title": "Mời nó vào phòng"}, "text": "Phải mười phút. Nó đánh hơi từng viên gạch, đi vòng qua đôi giày, rồi chọn gầm bàn. An đóng cửa thật nhẹ.\n\n(Chạm vào Mướp để chăm.)", "next": "eve"},
+		"helper": {"pose": "phone", "speaker": "Chú trông trọ", "text": "“Con mèo ngủ ngon rồi nha. Sáng nó ăn hết chén cơm. Lông vằn vậy, chú kêu nó là Mướp. Chú dán giấy hỏi chủ ở đầu ngõ rồi.”", "next": "h_own"},
+		"h_own": {"text": "Vậy là yên tâm một chuyện. Tai An vẫn còn ù tiếng chuông điện thoại. Tối nay An muốn một thứ gì đó không kêu.", "choices": [
+			{"text": "Tắt đèn, ngồi trong bóng tối một lát", "next": "h_dark", "effects": [["stress", -5]]},
+			{"text": "Nhắn chị Linh: “Hôm nay nghe điện thoại ù cả tai.”", "next": "h_linh", "effects": [["open", 2], ["stress", -4], ["add", "flags.linh_open", 1], ["reply", "linh", "Hôm nay nghe điện thoại ù cả tai chị ạ."], ["msg", "linh", "Chị từng nghe nhiều tới mức về nhà bấm chuông cửa cũng “alo”."]]},
+			{"if": [["habits.window", ">=", 3]], "why": "vì hay ngồi cửa sổ", "text": "Mở cửa sổ, đếm xem hôm nay mấy nhà sáng đèn", "next": "h_window", "effects": [["stress", -7], ["mem", "neighbors", "Nhà đối diện có bốn khung cửa. An biết cửa nào sáng trước."]]}
+		]},
+		"h_dark": {"pose": "sit", "text": "Bóng tối trong phòng không đen hẳn. Có ánh đèn đường, có đèn đỏ của ổ cắm. An ngồi tới lúc nghe được tiếng tủ lạnh nhà bên.", "next": "eve"},
+		"h_linh": {"speaker": "Chị Linh", "pose": "phone", "text": "“Chị từng nghe nhiều tới mức về nhà bấm chuông cửa cũng ‘alo’.”\nAn đọc xong thì bật cười, một tiếng, trong phòng không có ai.", "next": "eve"},
+		"h_window": {"mini": {"kind": "count", "title": "Đếm nhà sáng đèn"}, "text": "Bốn nhà. Cửa thứ ba vẫn sáng trước, như mọi hôm. Hôm nay có người ra kéo rèm, thấy An, gật đầu. An gật lại.", "next": "eve"},
+		"eve_1": {"text": "Có người nhận liền: “Để chị.” An đọc lại câu mình vừa gửi. Không có chỗ nào sai cả."},
+		"eve_2": {"text": "Bốn cái tim đỏ. An tắt máy, nghe trong tai tiếng chuông của ngày mai."},
+		"eve_3": {"text": "Hai phút sau có người nhận. An không phải người duy nhất đợi hai phút đó."},
+		"eve": {"pose": "phone", "text": "Nhóm công ty có người hỏi: mai ai trực điện thoại tiếp được không?", "choices": [
+			{"text": "“Mai cho em nghỉ một hôm với ạ.”", "next": "eve_1", "effects": [["add", "flags.honest", 1], ["open", 1], ["stress", -4]]},
+			{"text": "“Dạ em trực được ạ.” Dù không muốn.", "next": "eve_2", "effects": [["close", 1], ["stress", 3]]},
+			{"text": "Không trả lời, để người khác nhận", "next": "eve_3", "effects": [["stress", -2]]}
+		]}
+	},
+	"night": [
+		{"if": [["cat.where", "==", "room"]], "text": "An để đèn bếp sáng, phòng khi ai đó muốn đi uống nước mà ngại.\n\n“Không phải ai im lặng cũng muốn bị bỏ mặc.”"},
+		{"if": [["cat.where", "==", "porch"]], "text": "Trước khi khóa cửa, An ngó ra. Trong hộp có một cục lông đang thở.\n\n“Không phải ai im lặng cũng muốn bị bỏ mặc.”"},
+		{"text": "Cả ngày nói quá nhiều, tối gần như không nói gì. Vậy mà vẫn có người nhắn cho mình.\n\n“Không phải ai im lặng cũng muốn bị bỏ mặc.”"}
+	],
+	"journal": [
+		{"if": [["cat.where", "==", "room"]], "text": "Nó cần thời gian. Mình biết cảm giác đó."},
+		{"if": [["cat.where", "==", "porch"]], "text": "Hôm qua cách bảy viên gạch, hôm nay còn năm."},
+		{"text": "Nghe điện thoại cả ngày. Tối nay không gì kêu cả."}
+	]
+}

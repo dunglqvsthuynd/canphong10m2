@@ -1,0 +1,51 @@
+{
+	"title": "Trước khi gọi là của mình",
+	"weekday": "Thứ tư",
+	"weather": "clear",
+	"weather_text": "trời quang",
+	"effects": [["stress", 5]],
+	"nodes": {
+		"start": {"text": "Tờ giấy hỏi chủ mèo dán ở đầu ngõ đã ba hôm. An hỏi tiệm tạp hóa, hỏi nhà có cổng xanh, hỏi cả bà bán cây. Ai cũng từng thấy nó, không ai nhận nó.", "next": [{"if": [["cat.where", "==", "room"]], "to": "room"}, {"if": [["cat.where", "==", "porch"]], "to": "porch"}, {"to": "helper"}]},
+		"room": {"text": "Về phòng, cái bát nước đã bị đẩy lệch đi một viên gạch. Nếu cho nó ở lại thêm thì phải làm cho đàng hoàng.", "choices": [
+			{"text": "Giữ tạm, nhờ đưa đi khám một lần", "next": "check", "effects": [["put", "cat.checked", true], ["add", "cat.trust", 1]]},
+			{"text": "Nhờ chú trông trọ tìm người chăm hợp hơn", "next": "handover", "effects": [["put", "cat.where", "helper"], ["put", "cat.checked", true], ["msg", "tu", "Bà Sáu tầng trệt chịu nuôi rồi. Bà có sân, có cả ghế cho nó nằm."]]}
+		]},
+		"porch": {"bg": "porch", "text": "Mướp đang ngồi trên nắp hộp chứ không ở trong hộp nữa. Cách cửa hai viên gạch.", "choices": [
+			{"text": "Đón nó vào, rồi đưa đi khám", "next": "check", "effects": [["cat_in"], ["put", "cat.checked", true]]},
+			{"text": "Cứ để ở hiên, nhưng vẫn đưa đi khám", "next": "check", "effects": [["put", "cat.checked", true], ["add", "cat.trust", 1]]},
+			{"text": "Nhờ chú trông trọ tìm người chăm hợp hơn", "next": "handover", "effects": [["put", "cat.where", "helper"], ["put", "cat.checked", true], ["msg", "tu", "Bà Sáu tầng trệt chịu nuôi rồi. Bà có sân, có cả ghế cho nó nằm."]]}
+		]},
+		"check": {"mini": {"kind": "pet", "title": "Giữ cho Mướp yên"}, "text": "Phòng khám nhỏ như một tiệm sửa đồng hồ. Người ta bảo Mướp chừng hai tuổi, hơi gầy, ăn đủ là ổn. Họ cho một túi đồ mang về: hạt, cát, hai cái bát cũ.", "next": "check2"},
+		"check2": {"text": "Trong phiếu có dòng “Tên chủ”. An dừng bút một lúc, rồi viết: “An (tạm)”.\n\n(Đồ ăn cơ bản luôn có sẵn, không tốn xu.)", "effects": [["mem", "cat_form", "Tờ phiếu khám ghi: “An (tạm)”."]], "next": "eve"},
+		"handover": {"text": "Bà Sáu tầng trệt lên tận nơi xem. Bà không hỏi nhiều, chỉ hỏi nó thích nằm chỗ nào. An trả lời được, và thấy lạ là mình trả lời được.", "next": "eve"},
+		"helper": {"speaker": "Chú trông trọ", "text": "“Chưa ai nhận. Mà bà Sáu tầng trệt chịu cho nó ở rồi. Con có đồ gì cũ thì góp, không có thì thôi.”", "choices": [
+			{"text": "Góp chiếc khăn hôm mưa", "next": "h_towel", "effects": [["put", "flags.cat_gift", "towel"], ["stress", -4], ["mem", "cat_gift", "Chiếc khăn cũ giờ là chỗ ngủ của một con mèo ở tầng trệt."]]},
+			{"text": "Cắt một thùng giấy làm nhà cho nó", "next": "h_box", "effects": [["put", "flags.cat_gift", "box"], ["stress", -4], ["mem", "cat_gift", "An cắt một thùng giấy làm nhà mèo, cửa hơi méo."]]},
+			{"text": "Gửi lời cảm ơn bà Sáu", "next": "h_thanks", "effects": [["put", "flags.cat_gift", "thanks"], ["stress", -3]]},
+			{"text": "“Dạ con không có gì để góp.”", "next": "h_none"}
+		]},
+		"h_towel": {"text": "Khăn đã giặt, gấp làm tư. Tối, chú nhắn: nó nằm lên rồi, nằm đúng giữa.", "next": "eve"},
+		"h_box": {"mini": {"kind": "cut", "title": "Khoét cửa cho nhà mèo"}, "text": "An khoét cửa bằng dao rọc giấy, bên to bên nhỏ. Bà Sáu bảo vậy càng dễ nhận nhà.", "next": "eve"},
+		"h_thanks": {"text": "Bà Sáu gửi lại một quả bưởi. An không biết bổ bưởi, phải mở video xem.", "next": "eve"},
+		"h_none": {"text": "“Ờ, có sao đâu.” Chú nói thật lòng. An cũng nói thật lòng.", "next": "eve"},
+		"eve_1": {"text": "Bốn cái ghế nhựa, một nồi chè, một cái quạt. An ăn hai chén, nói chừng năm câu. Không ai đếm."},
+		"eve_2": {"text": "Chén chè còn ấm, đậy bằng cái đĩa nhỏ. An ngồi ăn một mình ở bàn, và thấy đúng là mình muốn vậy."},
+		"eve_3": {"text": "Chú nghe thấy cả tiếng bụng kêu. Chú chỉ nói: “Ờ, đói thì xuống.”"},
+		"eve": {"text": "Chú trông trọ ghé qua cửa: “Bà Sáu nấu nồi chè, tối xuống ăn nghe con?”", "choices": [
+			{"text": "“Dạ con xuống.”", "next": "eve_1", "effects": [["open", 1], ["stress", -3]]},
+			{"text": "“Con xin một chén mang lên được không ạ?”", "next": "eve_2", "effects": [["add", "flags.honest", 1], ["stress", -4], ["put", "flags.che", "mang_len"]]},
+			{"text": "“Con ăn rồi ạ.” Bụng đang kêu.", "next": "eve_3", "effects": [["close", 1]]}
+		]}
+	},
+	"night": [
+		{"if": [["cat.where", "==", "room"]], "text": "Hai cái bát cũ đặt cạnh nhau sát tường, không lệch.\n\n“Chỗ ở tạm cũng cần làm cho tử tế.”"},
+		{"if": [["cat.where", "==", "porch"]], "text": "Hộp ngoài hiên có thêm lớp vải, xoay lưng về phía gió.\n\n“Chỗ ở tạm cũng cần làm cho tử tế.”"},
+		{"text": "Từ tầng trệt vọng lên tiếng bà Sáu nói chuyện với mèo, giọng như nói với cháu.\n\n“Chỗ ở tạm cũng cần làm cho tử tế.” An nhìn quanh phòng mình khi nghĩ câu đó."}
+	],
+	"journal": [
+		{"if": [["cat.where", "!=", "helper"]], "text": "Tên chủ: An (tạm)."},
+		{"if": [["flags.cat_first", "==", "ignored"]], "text": "Con mèo hôm mưa ở với bà Sáu rồi."},
+		{"if": [["flags.cat_first", "!=", "helper"]], "text": "Mướp xuống ở với bà Sáu. Bà hỏi nó thích nằm chỗ nào, và mình biết."},
+		{"text": "Mướp có nhà ở tầng trệt rồi."}
+	]
+}

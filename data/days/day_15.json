@@ -1,0 +1,54 @@
+{
+	"title": "Giữ lại điều vừa sức",
+	"weekday": "Thứ hai",
+	"weather": "cloudy",
+	"weather_text": "nhiều mây",
+	"effects": [["stress", 5]],
+	"nodes": {
+		"start": {"mini": {"kind": "peel", "title": "Gỡ tờ giấy hỏi chủ mèo", "after": true}, "text": "Tờ giấy hỏi chủ mèo ở đầu ngõ đã bạc màu. Một tuần, không ai gọi. An gỡ nó xuống.", "next": [{"if": [["cat.where", "==", "room"]], "to": "room"}, {"if": [["cat.where", "==", "porch"]], "to": "porch"}, {"to": "helper"}]},
+		"room": {"text": "Trong phòng, Mướp ngẩng lên nghe tiếng chìa khóa rồi lại gục đầu xuống. Chăm lâu dài thì không còn là “tạm” nữa. An nghĩ về những hôm về trễ, những hôm mệt, và cả những hôm bình thường.", "choices": [
+			{"text": "Nhận chăm Mướp", "next": "keep", "effects": [["put", "cat.decided", "keep"]]},
+			{"text": "Nhờ bà Sáu tầng trệt nhận nó", "next": "rehome", "effects": [["put", "cat.decided", "rehome"], ["put", "cat.where", "helper"]]}
+		]},
+		"porch": {"bg": "porch", "text": "Mướp ngồi ở ngưỡng cửa như mọi hôm. Cứ ở hiên mãi thì mùa mưa tới sẽ khổ cho nó. Tối nay An muốn quyết một chuyện.", "choices": [
+			{"text": "Đón vào hẳn, nhận chăm Mướp", "next": "keep", "effects": [["cat_in"], ["put", "cat.decided", "keep"]]},
+			{"text": "Nhờ bà Sáu tầng trệt nhận nó", "next": "rehome", "effects": [["put", "cat.decided", "rehome"], ["put", "cat.where", "helper"]]}
+		]},
+		"helper": {"bg": "porch", "speaker": "Bà Sáu", "text": "“Nó quen chỗ bà rồi. Mà con thương nó thì con đón cũng được, bà không giành. Hay cứ để đây, chiều chiều ghé chơi?”", "choices": [
+			{"text": "“Dạ để nó ở với bà. Con ghé chơi.”", "next": "stay", "effects": [["put", "cat.decided", "rehome"]]},
+			{"text": "“Con xin đón nó về ạ.”", "next": "keep", "effects": [["cat_in"], ["put", "cat.decided", "keep"]]}
+		]},
+		"keep": {"text": "An lấy tờ phiếu khám ra, gạch chữ “tạm”. Giờ phải có một chỗ nằm đàng hoàng.", "variants": [{"if": [["cat.checked", "==", false]], "text": "An đưa nó đi khám rồi mới về. Ở ô “Tên chủ”, An viết tên mình, không thêm gì phía sau. Giờ phải có một chỗ nằm đàng hoàng."}], "choices": [
+			{"text": "Đặt ổ cạnh nệm", "next": "keep2", "effects": [["put", "cat.bed", "bed"], ["put", "cat.checked", true]]},
+			{"text": "Đặt ổ dưới cửa sổ", "next": "keep2", "effects": [["put", "cat.bed", "window"], ["put", "cat.checked", true]]}
+		]},
+		"keep2": {"speaker": "An", "text": "“Ở đây luôn nhé.”\nMướp đánh hơi cái ổ, bước qua nó, nằm lên đôi dép của An.", "effects": [["mem", "cat", "An gạch chữ “tạm” trên tờ phiếu khám của Mướp."], ["stress", -4]], "next": "mom"},
+		"rehome": {"text": "An bế Mướp xuống tầng trệt, mang theo hai cái bát và dặn nó thích nằm chỗ có nắng. Bà Sáu ghi hết ra giấy. Mướp ngửi bậc thềm, rồi tự bước vào.", "effects": [["mem", "cat", "An bế Mướp xuống nhà bà Sáu, dặn nó thích nằm chỗ có nắng."], ["stress", -3], ["msg", "tu", "Bà Sáu nói con ghé lúc nào cũng được, khỏi gõ cửa."]], "next": "corner"},
+		"stay": {"text": "Mướp nằm trên ghế mây, mở một mắt nhìn An, rồi nhắm lại. An thấy mình không mất gì cả. Có thêm một chỗ để ghé thì đúng hơn.", "effects": [["mem", "cat", "Mướp ở tầng trệt. An có thêm một chỗ để ghé."], ["stress", -3]], "next": "corner"},
+		"corner": {"text": "Góc phòng cạnh nệm vẫn còn trống.", "choices": [
+			{"text": "Làm một góc ngồi đọc", "next": "corner2", "effects": [["put", "flags.corner", "read"], ["mem", "corner", "Góc ngồi đọc: một cái gối, một cây đèn, đủ một người."]]},
+			{"text": "Cứ để trống cho thoáng", "next": "corner3", "effects": [["put", "flags.corner", "empty"]]}
+		]},
+		"corner2": {"pose": "corner", "text": "Một cái gối dựa vào tường, một chồng ba cuốn sách. An ngồi thử, đứng dậy, rồi ngồi lại lâu hơn.", "next": "mom"},
+		"corner3": {"text": "Khoảng trống cũng là một món đồ, chỉ là không phải lau bụi.", "next": "mom"},
+		"mom": {"speaker": "Mẹ", "pose": "phone", "text": "“Dạo này ăn uống sao con? Có gầy đi không?”", "effects": [["msg", "mom", "Dạo này ăn uống sao con? Có gầy đi không?"]], "next": "mom2"},
+		"mom2": {"pose": "phone", "text": "An nhìn xuống bụng mình rồi mới gõ.", "choices": [
+			{"text": "“Con vẫn ăn đều, mẹ khỏi lo.”", "next": "end", "effects": [["close", 1], ["reply", "mom", "Con vẫn ăn đều, mẹ khỏi lo."], ["put", "flags.mom_15", "fine"]], "why": "dù không hẳn vậy"},
+			{"text": "“Hôm nào mệt thì con ăn qua loa.”", "next": "honest", "effects": [["open", 2], ["reply", "mom", "Hôm nào mệt thì con ăn qua loa."], ["put", "flags.mom_15", "honest"], ["add", "flags.honest", 1], ["msg", "mom", "Ừ. Mệt thì ăn cháo gói cũng được, đừng nhịn."], ["stress", -3]]},
+			{"if": [["habits.cook", ">=", 4]], "why": "vì hay nấu ăn", "text": "Gửi mẹ tên món quen của mình", "next": "dish", "effects": [["open", 2], ["reply", "mom", "Con tự nấu mẹ ạ. Con có món tủ rồi."], ["put", "flags.mom_15", "dish"], ["msg", "mom", "Ghê. Bữa nào về nấu cho mẹ ăn thử."], ["stress", -4]]},
+			{"text": "“Dạo này con thích ở một mình, mà con ổn thật.”", "next": "alone", "effects": [["open", 1], ["add", "flags.honest", 1], ["reply", "mom", "Dạo này con thích ở một mình, mà con ổn thật."], ["msg", "mom", "Mẹ cũng vậy. Hồi trẻ mẹ trốn cả họ ra sau nhà ngồi."], ["put", "flags.mom_15", "alone"], ["stress", -4]]}
+		]},
+		"honest": {"speaker": "Mẹ", "pose": "phone", "text": "“Ừ. Mệt thì ăn cháo gói cũng được, đừng nhịn.”\nAn cứ tưởng mẹ sẽ lo cuống lên. Mẹ chỉ bảo ăn cháo.", "next": "end"},
+		"dish": {"speaker": "Mẹ", "pose": "phone", "text": "“Ghê. Bữa nào về nấu cho mẹ ăn thử.”\nAn bắt đầu nghĩ xem nên nấu món nào.", "next": "end"},
+		"end": {"text": "Nửa tháng rồi. Đèn tuýp tối nay sáng ngay lần đầu. An nhìn nó, hơi nghi ngờ."},
+		"alone": {"speaker": "Mẹ", "pose": "phone", "text": "“Mẹ cũng vậy. Hồi trẻ mẹ trốn cả họ ra sau nhà ngồi.”\nAn đọc hai lần. Hóa ra chuyện này di truyền.", "next": "end"}
+	},
+	"night": [
+		{"if": [["cat.decided", "==", "keep"]], "text": "Có tiếng chân rất nhẹ đi một vòng quanh phòng, kiểm tra từng góc, rồi dừng.\n\n“Có những điều mình giữ lại. Có những điều mình nhờ người khác giữ giúp.”"},
+		{"text": "Dưới tầng trệt, đèn nhà bà Sáu tắt.\n\n“Có những điều mình giữ lại. Có những điều mình nhờ người khác giữ giúp.”"}
+	],
+	"journal": [
+		{"if": [["cat.decided", "==", "keep"]], "text": "Tên chủ: An."},
+		{"text": "Mướp ở với bà Sáu. Mình ghé lúc nào cũng được, khỏi gõ cửa."}
+	]
+}

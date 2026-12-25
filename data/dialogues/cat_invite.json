@@ -1,0 +1,7 @@
+{"nodes": {
+	"start": {"bg": "porch", "text": "Mướp ngồi ngoài hiên, nhìn vào khe cửa đang hé.", "choices": [
+		{"text": "Mở rộng cửa, để nó tự vào", "next": "in", "effects": [["cat_in"]]},
+		{"text": "Để nó ngoài hiên như mọi hôm"}
+	]},
+	"in": {"text": "Nó bước qua ngưỡng cửa, dừng lại, nhìn An. An nhìn chỗ khác. Lúc quay lại, dưới gầm bàn đã có hai đốm mắt.\n\n(Chạm vào Mướp để chăm.)"}
+}}

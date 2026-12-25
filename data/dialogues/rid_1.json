@@ -1,0 +1,49 @@
+{
+	"title": "Ngăn có ổ số",
+	"nodes": {
+		"start": {
+			"bg": "stairs",
+			"text": "Tách. Dưới xấp giấy của chín người còn một lớp đáy nữa. Trong đó có một phong bì, đựng chín mảnh ảnh xé vuông vức như xé bằng thước.",
+			"choices": [
+				{
+					"text": "Đem lên phòng, để dành đó",
+					"next": "up",
+					"effects": [
+						[
+							"put",
+							"flags.rid",
+							1
+						],
+						[
+							"stress",
+							-3
+						]
+					]
+				},
+				{
+					"text": "Gõ cửa hỏi chị nhà bên",
+					"next": "ask",
+					"effects": [
+						[
+							"open",
+							1
+						],
+						[
+							"put",
+							"flags.rid",
+							1
+						]
+					]
+				}
+			]
+		},
+		"up": {
+			"text": "Chín mảnh nằm trên bàn, úp mặt. An lật thử một mảnh. Là một góc bậu cửa sổ, có vẻ quen."
+		},
+		"ask": {
+			"pose": "door",
+			"speaker": "Chị nhà bên",
+			"text": "“Chị biết. Nhưng chị hứa rồi.” Chị nói tới đó thì đi vào rửa bát, dù bồn đang trống trơn."
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"mug": {"name": "Chiếc cốc từ nhà", "places": {"table": "Trên bàn", "sill": "Bậu cửa sổ", "shelf": "Kệ bếp"}},
+	"photo": {"name": "Tấm ảnh cũ", "places": {"table": "Trên bàn", "shelf": "Kệ bếp", "wall": "Tường cạnh cửa sổ"}},
+	"rug": {"name": "Tấm thảm", "price": 40, "places": {"center": "Giữa phòng", "bed": "Cạnh nệm"}, "note": "Thảm dệt, sờn một góc. Đủ chỗ cho một người ngồi, thêm một người nữa thì sát."},
+	"painting": {"name": "Bức tranh nhỏ", "price": 25, "places": {"bed": "Trên đầu nệm", "door": "Giữa hai cánh cửa"}, "note": "Tranh vẽ một con đường có hàng cây. Không ai ký tên."},
+	"cushion": {"name": "Đệm ngồi cửa sổ", "price": 20, "places": {"window": "Dưới cửa sổ"}, "note": "Đệm bông cũ, ngồi lún xuống một chút rồi thôi."},
+	"lamp": {"name": "Đèn ngủ nhỏ", "price": 30, "from": 8, "places": {"bed": "Cạnh nệm", "table": "Trên bàn"}, "note": "Chụp vải vàng, ánh sáng chỉ vừa đủ một người."},
+	"curtain": {"name": "Rèm vải xanh", "price": 25, "from": 8, "places": {"window": "Cửa sổ"}, "note": "Rèm cắt từ một tấm khăn trải bàn. Kéo lại thì phòng thấp hơn, êm hơn."},
+	"cat_toy": {"name": "Cần câu len cho mèo", "price": 20, "from": 8, "if": [["cat.where", "==", "room"]], "places": {"floor": "Góc sàn"}, "note": "Một cái que, một sợi len, một cục bông. Không có hướng dẫn sử dụng."}
+}

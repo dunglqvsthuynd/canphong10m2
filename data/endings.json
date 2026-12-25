@@ -1,0 +1,210 @@
+{
+"wish": {
+	"ask": "Tối nay An nằm nhìn trần nhà, nghĩ xem mình đang muốn gì. Không phải muốn nên làm gì. Chỉ là muốn.\n\nTừ ngày mai, An muốn…",
+	"choices": [
+		{"id": "home", "text": "Ở lại đây, trong căn phòng này", "step": {"text": "An muốn ở lại. Nhưng mấy hôm nay, căn phòng này giống chỗ trốn hơn là chỗ ở.\n\nTay An đang đặt trên dây kéo rèm.", "go": "Kéo rèm ra", "back": "Để rèm như vậy", "scene": "Rèm kẹt một chút rồi chạy. Bụi bay lên, nắng rơi xuống sàn. An nheo mắt, và không kéo lại."}},
+		{"id": "meet", "text": "Gặp một người", "step": {"text": "An muốn gặp một người. Đã lâu quá, câu “chào” cũng phải tập.\n\nTay An đang đặt trên nắm cửa.", "go": "Mở cửa, đi xuống", "back": "Buông tay ra", "scene": "Bậc thang đầu tiên là khó nhất. Bậc thứ hai thì chân tự đi. An xuống tới nơi, giọng khàn đi, nhưng vẫn là giọng của An."}},
+		{"id": "mom", "text": "Về với mẹ vài hôm", "step": {"text": "An muốn về với mẹ. Nhưng về thì mẹ sẽ thấy An gầy đi, và sẽ hỏi.\n\nTấm vé đang ở trong túi áo.", "go": "Lên xe", "back": "Để chuyến sau", "scene": "Xe lắc suốt bốn tiếng. An tập trong đầu câu “con mệt”. Tới nơi thì không cần nói, mẹ đã xách cái túi giùm."}},
+		{"id": "leave", "text": "Rời khỏi căn phòng này", "step": {"text": "An muốn đi khỏi đây. Chưa chắc là đi tới một nơi, hay chỉ là chạy khỏi nơi này.\n\nThùng giấy đang mở nắp.", "go": "Bày hết ra, chỉ mang thứ cần", "back": "Dán lại, mang đi nguyên vậy", "scene": "An lấy từng món ra khỏi thùng, nhìn, rồi để lại một nửa. Cái thùng nhẹ hẳn. An cũng vậy."}},
+		{"id": "none", "text": "Không mong gì cả", "step": {"text": "An không mong gì cả. Có hai kiểu không mong gì. An thử nghe xem mình đang ở kiểu nào.", "go": "Nằm yên, vì tối nay vậy là đủ", "back": "Nằm yên, vì gì cũng như nhau", "scene": "An thở ra, chậm. Mấy hôm qua nặng thật. Tối nay không phải giải quyết hôm nào cả."}},
+		{"id": "help", "text": "Có ai đó ở cạnh mình"}
+	]
+},
+"endings": [
+	{"id": "quen_roi", "wish": "home", "title": "Quen rồi", "tone": "buon", "hint": "Ở lại, khi cửa gần khép", "if": [["shut", ">=", 12], ["step", "!=", "go"]],
+		"scenes": [
+			{"pose": "lie", "text": "An ở lại. Tuần sau cũng vậy. Tháng sau cũng vậy."},
+			{"pose": "lie", "text": "Rèm kéo kín nên không biết ngoài kia đổi mùa lúc nào. Có hôm An mua áo ấm, ra tới cửa mới thấy người ta mặc áo cộc."},
+			{"pose": "sit", "text": "Có người hỏi: ở một mình vậy có buồn không.\n“Quen rồi,” An nói.\n\nCâu đó đúng. Đó mới là chỗ đáng sợ."}
+		], "last": "Căn phòng vẫn mười mét vuông. An đã nhỏ lại cho vừa với nó."},
+	{"id": "phong_dep", "wish": "home", "title": "Phòng đẹp, không khách", "tone": "buon", "hint": "Nhiều đồ đẹp, ít người ghé", "if": [["shut", ">=", 6], ["end.items", ">=", 3], ["step", "!=", "go"]],
+		"scenes": [
+			{"pose": "sit", "text": "Căn phòng giờ đẹp thật. Món nào cũng đúng chỗ của nó. An chụp một tấm, chỉnh sáng một chút."},
+			{"pose": "phone", "text": "Rồi ngồi chọn xem gửi cho ai.\n\nAn lướt danh bạ từ trên xuống. Rồi từ dưới lên."},
+			{"pose": "sit", "text": "Cuối cùng An đặt nó làm hình nền. Mỗi lần mở máy lại thấy căn phòng mình đang ngồi trong đó."}
+		], "last": "Có hai cái ly trên kệ. Một cái chưa dùng lần nào."},
+	{"id": "de_den", "wish": "home", "title": "Để đèn sáng", "tone": "buon", "hint": "Ở lại, khi cửa khép một nửa", "if": [["shut", ">=", 6], ["step", "!=", "go"]],
+		"scenes": [
+			{"pose": "", "text": "An bắt đầu có thói quen để đèn sáng mỗi khi ra ngoài."},
+			{"bg": "stairs", "text": "Tốn điện một chút. Nhưng lúc về, đi từ đầu ngõ, nhìn lên thấy cửa sổ phòng mình sáng, An giả vờ được vài giây là có người đang đợi."},
+			{"pose": "", "text": "Rồi An tra chìa khóa. Phòng im. Đèn vẫn sáng.\n“Về rồi đây,” An nói với cái đèn."}
+		], "last": "Cái đèn không trả lời. Ngày mai An vẫn sẽ nói."},
+	{"id": "chu_t", "wish": "home", "title": "Chữ T. thứ mười", "tone": "vui", "hint": "Ở lại, sau khi mở được ngăn cuối dưới gầm cầu thang.", "if": [["flags.rid", ">=", 6]], "scenes": [{"pose": "window", "text": "Phòng cuối hành lang có người mới. Tối đầu tiên, đèn bên đó chớp hai lần, rồi có tiếng ghế kéo: ai đó đang trèo lên xem bóng."}, {"pose": "sit", "text": "An lấy một tờ giấy. Chín người trước đã dặn chuyện cháy nồi, chuyện quạt, chuyện mì nhiều hành. An cắn bút một lúc rồi dặn chuyện khác: “Nghe tường cho kỹ.”"}, {"pose": "lie", "text": "Cuối tờ, An ký. Một chữ T., cái móc lần này thong thả hơn."}], "last": "Không ai đi tìm An. Người ta đi tìm T., và lần nào cũng tìm ra."},
+	{"id": "go_tuong", "wish": "home", "title": "Hai, một, hai", "tone": "vui", "hint": "Ở lại, sau khi tìm đủ những tờ giấy của T.", "if": [["flags.note", ">=", 5]], "scenes": [{"pose": "window", "text": "Chị nhà bên đổi xuống phòng tầng trệt. Người mới dọn vào lúc khuya, kéo vali rất khẽ, như sợ phiền ai."}, {"pose": "sit", "text": "Tối hôm sau, An nhét một tờ giấy gấp tư dưới khe cửa phòng bên. Rồi về phòng, ngồi giả vờ không chờ."}, {"pose": "lie", "text": "Hôm thứ chín, từ bên kia tường có tiếng gõ, ngập ngừng: hai… một… hai.\n\nAn gõ lại. Rồi đứng dậy đi lấy hũ muối."}], "last": "Lần này An là người trả lời."},
+	{"id": "nha", "wish": "home", "title": "Nhà", "tone": "vui", "hint": "Có cả Gai lẫn Mướp", "if": [["cat.where", "==", "room"], ["end.plant_ok", "==", true]],
+		"scenes": [
+			{"pose": "", "text": "17:40. An mở cửa, chưa kịp tháo giày thì đã có tiếng chân chạy ra. Rất nhẹ, bốn nhịp một."},
+			{"pose": "cat", "text": "Mướp ngửi ống quần An để kiểm tra xem hôm nay An đã đi những đâu. Đạt yêu cầu. Nó quay lưng, đuôi dựng thẳng, dẫn đường về phía cái bát."},
+			{"pose": "plant", "text": "Trên bậu cửa, Gai có thêm một nụ. Tối nay Mướp nằm dưới, An ngồi cạnh, nắng còn lại chia cho ba đứa."}
+		], "last": "Căn phòng vẫn mười mét vuông. Nhưng An đã biết cảm giác muốn trở về."},
+	{"id": "hai_bong", "wish": "home", "title": "Hai cái bóng", "tone": "vui", "hint": "Ở lại cùng Mướp", "if": [["cat.where", "==", "room"]],
+		"scenes": [
+			{"pose": "cat", "text": "Buổi tối, đèn hắt hai cái bóng lên tường. Một cái to, một cái có tai."},
+			{"pose": "cat", "text": "An đưa tay lên làm bóng con chó. Mướp nhìn cái bóng, nhìn bàn tay, rồi nhìn An với vẻ thất vọng."},
+			{"pose": "lie", "text": "Đêm, có thứ gì đó nặng chừng ba ký leo lên chân An, xoay hai vòng, nằm xuống. An tê chân tới sáng, và không nhúc nhích."}
+		], "last": "Trên phiếu khám, ở ô “Địa chỉ”, An viết: nhà."},
+	{"id": "nu_dau", "wish": "home", "title": "Nụ đầu tiên", "tone": "vui", "hint": "Ở lại, Gai còn khỏe", "if": [["end.plant_ok", "==", true]],
+		"scenes": [
+			{"pose": "plant", "text": "Sáng chủ nhật, trên đỉnh đầu Gai có một chấm hồng. An tưởng là bụi, định thổi."},
+			{"pose": "phone", "text": "Không phải bụi. An chụp mười hai tấm, mờ hết mười một. Gửi tấm còn lại cho mẹ. Mẹ trả lời bằng bảy dấu chấm than."},
+			{"pose": "window", "text": "Bà bán cây nói loài này ở chỗ không hợp thì không bao giờ ra nụ. An đọc lại câu đó trong đầu, chậm hơn."}
+		], "last": "Hóa ra chỗ này hợp. Với cả hai."},
+	{"id": "chau_kho", "wish": "home", "title": "Chậu đất khô", "tone": "buon", "hint": "Gai yếu dần mà An không để ý", "if": [["step", "!=", "go"], ["plant.owned", "==", true]],
+		"scenes": [
+			{"pose": "plant", "text": "Gai nhăn lại, ngả sang một bên. An không biết nó bắt đầu từ hôm nào. An sống cách nó có ba bước chân."},
+			{"pose": "window", "text": "An ngồi trước chậu cây rất lâu. Rồi nhận ra mình cũng không nhớ hôm nay đã uống nước chưa."},
+			{"pose": "plant", "text": "An lấy hai cốc nước. Một cho Gai. Một cho mình."}
+		], "last": "Chưa biết có kịp không. Tối mai An sẽ xem lại, cả hai."},
+	{"id": "du_mot_nguoi", "wish": "home", "title": "Đủ một người", "tone": "vui", "hint": "Biết cho mình những tối nằm yên", "if": [["quiet", ">=", 3]], "scenes": [{"pose": "window", "text": "Có người hỏi An cuối tuần làm gì. An nói: ở nhà. Người ta đợi nghe tiếp. Không có gì tiếp cả."}, {"pose": "sit", "text": "An pha một ấm trà cho đúng một người, rót đầy đúng một cốc. Tắt chuông. Ngồi xuống chỗ mình thích nhất trong mười mét vuông."}, {"pose": "lie", "text": "Ngoài kia có tiếng gõ cửa. An dậy mở, vì muốn mở. Rồi khép lại, vì muốn khép."}], "last": "Cánh cửa này mở được từ bên trong. An chỉ thích ở trong hơn."},
+	{"id": "mot_nguoi_hai_mon", "wish": "home", "title": "Một người, hai món", "tone": "vui", "hint": "Người hay nấu ăn, ở một mình", "if": [["end.habit", "==", "cook"]],
+		"scenes": [
+			{"pose": "cook", "text": "Tối nay có rau xào và canh. Hai món, cho một người. Hồi trước An sẽ thấy vậy là phí."},
+			{"pose": "eat", "text": "An bày ra bàn, ngồi thẳng lưng, tắt điện thoại. Ăn chậm. Nêm hơi mặn, và An biết chính xác là do thìa mắm thứ hai."},
+			{"pose": "eat", "text": "Nhà bên cạnh đang mắng nhau vì ai rửa bát. An cười, đứng dậy rửa bát của mình."}
+		], "last": "Nấu cho mình ăn cũng là một cách nói: mình có ở đây."},
+	{"id": "goc_minh", "wish": "home", "title": "Góc của mình", "tone": "vui", "hint": "Đã làm một góc riêng trong phòng", "if": [["flags.corner", "==", "read"]],
+		"scenes": [
+			{"pose": "corner", "text": "Góc phòng cạnh cửa sổ giờ lõm xuống một chỗ, vừa đúng một người ngồi."},
+			{"pose": "corner", "text": "An đọc hết quyển sách thứ ba. Ở trang cuối, An viết ngày tháng và chữ “đọc ở nhà”.\nViết xong mới thấy mình vừa dùng chữ gì."}
+		], "last": "Không ai ở cạnh. Và tối nay điều đó không sao cả."},
+	{"id": "mot_minh", "wish": "home", "title": "Một mình, không trống", "tone": "vui", "hint": "Ở lại, không cây, không mèo", 
+		"scenes": [
+			{"pose": "window", "text": "Bậu cửa sổ không có gì. Nắng rơi xuống đó, nguyên vẹn, không bị cái gì che."},
+			{"pose": "window", "text": "An từng nghĩ căn phòng này thiếu một thứ. Tối nay An đi một vòng, đếm lại: nệm, bàn, cái nồi, và một người.\n\nĐủ rồi."}
+		], "last": "Một mình là số lượng. Không phải lúc nào cũng là nỗi buồn."},
+
+	{"id": "nua_cau_thang", "wish": "meet", "title": "Nửa cầu thang", "tone": "buon", "hint": "Muốn gặp người, khi cửa gần khép", "if": [["shut", ">=", 12], ["step", "!=", "go"]],
+		"scenes": [
+			{"pose": "", "text": "An thay áo. Lần đầu tiên sau nhiều hôm. An nhắn: “Em xuống ngay.”"},
+			{"bg": "stairs", "text": "Cầu thang có mười bốn bậc. Tới bậc thứ bảy thì chân An dừng lại. Bên dưới có tiếng người cười nói."},
+			{"bg": "stairs", "text": "An ngồi xuống. Điện thoại rung: “Em tới đâu rồi?”\nRung lần nữa. Rồi đèn cầu thang tự tắt."}
+		], "last": "Bảy bậc lên. Bảy bậc xuống. An ngồi đó rất lâu."},
+	{"id": "em_ban", "wish": "meet", "title": "Xin lỗi, em bận", "tone": "buon", "hint": "Muốn gặp người, khi cửa khép một nửa", "if": [["shut", ">=", 6], ["step", "!=", "go"]],
+		"scenes": [
+			{"pose": "phone", "text": "An soạn: “Mai đi ăn không?” Xóa. “Mai rảnh không?” Xóa.\n“Hi.” Xóa."},
+			{"pose": "phone", "text": "Đúng lúc đó có người nhắn trước: “Mai cà phê không?”\nTim An đập nhanh. Ngón tay gõ: “Xin lỗi, em bận.”"},
+			{"pose": "sit", "text": "Ngày mai An ngồi trong phòng, không bận gì cả, nhìn đồng hồ đi qua đúng giờ hẹn."}
+		], "last": "Người ta vẫn sẽ rủ thêm vài lần nữa. Không phải vô hạn lần."},
+	{"id": "them_dua", "wish": "meet", "title": "Thêm một đôi đũa", "tone": "vui", "hint": "Hay nấu ăn và đã ăn trưa cùng chị Linh", "if": [["end.linh", "==", true], ["habits.cook", ">=", 4]],
+		"scenes": [
+			{"pose": "cook", "text": "“Phòng em hơi chật,” An nhắn.\n“Chị gầy mà,” chị Linh trả lời."},
+			{"bg": "dinner", "text": "Căn phòng chỉ có một cái ghế, nên cả hai ngồi dưới sàn. An nấu dư nhiều tới mức phải bày cả lên thùng giấy."},
+			{"bg": "dinner", "speaker": "Chị Linh", "text": "“Món này em nấu thật hả? Vậy mà bữa giờ giấu.”\nChị ăn hết phần của mình, rồi ăn sang phần của An."}
+		], "last": "Tối đó An rửa hai cái bát. Tiếng nước nghe khác hẳn."},
+	{"id": "cua_so_mo", "wish": "meet", "title": "Cửa sổ mở", "tone": "vui", "hint": "Đã ăn trưa cùng chị Linh", "if": [["end.linh", "==", true]],
+		"scenes": [
+			{"bg": "lunch", "text": "Vẫn quán đó. Cô chủ mang ra hai tô canh mà không ai gọi. Chị Linh và An nhìn nhau, rồi cùng húp cho phải phép."},
+			{"bg": "lunch", "speaker": "Chị Linh", "text": "“Bữa đầu em ngồi thẳng đơ như đi phỏng vấn.”\n“Tại chị lau đũa kỹ quá.”"},
+			{"pose": "window", "text": "Về phòng, An mở toang cửa sổ. Tiếng ngõ ùa vào: xe máy, trẻ con, ai đó gọi ai xuống ăn cơm."}
+		], "last": "Căn phòng vẫn mười mét vuông. Cánh cửa của An thì mở thêm được một chút."},
+	{"id": "bac_them", "wish": "meet", "title": "Bậc thềm tầng trệt", "tone": "vui", "hint": "Mướp ở với bà Sáu", "if": [["cat.where", "==", "helper"]],
+		"scenes": [
+			{"bg": "porch", "text": "An xuống tầng trệt lúc bà Sáu đang nhặt rau. Bà đẩy sang một cái ghế nhựa mà không ngẩng lên, như thể An vẫn ngồi đó mọi chiều."},
+			{"bg": "porch", "speaker": "Bà Sáu", "text": "“Con mèo này khôn lắm. Nghe tiếng dép con là nó dậy.”\nMướp nằm im, giả vờ không quen ai."}
+		], "last": "Có một cái ghế nhựa màu đỏ ở tầng trệt. Người ta gọi đó là ghế của An."},
+	{"id": "cua_thu_ba", "wish": "meet", "title": "Cửa thứ ba", "tone": "vui", "hint": "Người hay ngồi bên cửa sổ", "if": [["habits.window", ">=", 3]],
+		"scenes": [
+			{"pose": "window", "text": "Cửa sổ thứ ba nhà đối diện vẫn sáng đèn trước. Nhiều tối rồi, hai bên gật đầu với nhau mà chưa ai nói gì."},
+			{"pose": "window", "text": "Tối nay người bên đó giơ lên một tờ giấy, viết bằng bút lông:\n“MẤT ĐIỆN BÊN BẠN CÓ BỊ KHÔNG?”"},
+			{"pose": "window", "text": "An lục tìm bút, viết thật to: “KHÔNG.” Nghĩ một chút rồi viết thêm: “QUA SẠC NHỜ KHÔNG?”"}
+		], "last": "Bốn mét. Hóa ra hai căn phòng chỉ cách nhau có vậy."},
+	{"id": "ban_ben", "wish": "meet", "title": "Bàn bên cạnh", "tone": "vui", "hint": "Muốn gặp người, mà chưa quen ai", 
+		"scenes": [
+			{"bg": "lunch", "text": "An không biết gọi cho ai, nên An đi ra quán. Quán đông. Có người hỏi: “Chỗ này có ai ngồi chưa?”\n“Dạ chưa.”"},
+			{"bg": "lunch", "text": "Hai người lạ ăn chung một bàn, không nói gì nhiều. Lúc về, người kia đẩy hũ ớt sang: “Ớt này ngon, bạn thử đi.”"}
+		], "last": "Ớt ngon thật. An nghĩ tới chuyện đó suốt đường về."},
+
+	{"id": "chuyen_xe_cuoi", "wish": "mom", "title": "Chuyến xe cuối", "tone": "buon", "hint": "Muốn về nhà, khi cửa gần khép", "if": [["shut", ">=", 12], ["step", "!=", "go"]],
+		"scenes": [
+			{"bg": "bus", "text": "An mua được vé chuyến cuối. Ngồi ở bến, ba lô trên đùi. Người ta gọi khách lên xe ba lần."},
+			{"bg": "bus", "text": "An nghĩ tới lúc mẹ mở cửa, nhìn mặt An, và hỏi có chuyện gì. An không biết trả lời thế nào.\n\nXe lăn bánh. Ghế của An trống."},
+			{"pose": "phone", "text": "“Tuần này con bận quá mẹ ạ. Tuần sau con về.”\n“Ừ, bận thì thôi con. Mẹ có mua sẵn cá.”"}
+		], "last": "Tấm vé vẫn nằm trong túi áo. An chưa vứt."},
+	{"id": "vui_lam", "wish": "mom", "title": "Vui lắm mẹ", "tone": "buon", "hint": "Về nhà sau nhiều lần giấu mẹ", "if": [["hid", ">=", 2], ["flags.honest", "==", 0], ["flags.mom_first", "!=", "tired"], ["step", "!=", "go"]],
+		"scenes": [
+			{"bg": "home", "speaker": "Mẹ", "text": "“Trên đó vui không con?”\n“Vui lắm mẹ.”\nAn cười. An cười rất giỏi, tập nhiều rồi."},
+			{"bg": "home", "text": "Mẹ gắp thêm cá vào bát An. Gỡ xương sẵn. Mẹ không hỏi nữa."},
+			{"pose": "phone", "text": "Lên lại phòng trọ, An mở ba lô, thấy một tờ giấy gấp tư kẹp giữa hai hộp đồ ăn:\n“Không vui cũng về nha con.”"}
+		], "last": "Mẹ biết từ đầu. An đọc tờ giấy đó đứng, vì không dám ngồi xuống."},
+	{"id": "de_con_nau", "wish": "mom", "title": "Để con nấu", "tone": "vui", "hint": "Người hay nấu ăn, về nhà", "if": [["habits.cook", ">=", 4]],
+		"scenes": [
+			{"bg": "home", "text": "“Mẹ ngồi đi, để con nấu.”\nMẹ ngồi được đúng hai phút, rồi đứng sau lưng An chỉ xem mắm để đâu."},
+			{"bg": "home", "speaker": "Mẹ", "text": "“Mặn hơn mẹ nấu.”\nMẹ nói vậy, rồi ăn bát thứ hai, bát thứ ba."}
+		], "last": "Lúc An đi, mẹ hỏi lại công thức. Mẹ viết ra giấy, cẩn thận, từng chữ."},
+	{"id": "anh_tu_lanh", "wish": "mom", "title": "Tấm ảnh trên tủ lạnh", "tone": "vui", "hint": "Từng gửi mẹ một tấm ảnh căn phòng", "if": [["flags.day7", "==", "photo"]],
+		"scenes": [
+			{"bg": "home", "text": "Trên tủ lạnh nhà mẹ có dán một tấm ảnh in màu, hơi nhòe. An nhìn một lúc mới nhận ra: phòng trọ của mình."},
+			{"bg": "home", "speaker": "Mẹ", "text": "“Mẹ ra tiệm in đó. Ai tới mẹ cũng chỉ: phòng con An nhà tôi, hướng tây, chiều có nắng.”"}
+		], "last": "Có một người chưa từng tới đó, mà thuộc căn phòng của An hơn cả An."},
+	{"id": "ve_toi", "wish": "mom", "title": "Về đến nơi", "tone": "vui", "hint": "Về với mẹ", 
+		"scenes": [
+			{"bg": "bus", "text": "Xe chạy qua cây cầu quen. An không ngủ, dù đã định ngủ. Ngoài cửa kính, những thứ An biết tên lần lượt hiện ra."},
+			{"bg": "home", "speaker": "Mẹ", "text": "“Gầy đi rồi.”\nLần nào mẹ cũng nói câu đó, kể cả lần An lên ba ký."},
+			{"bg": "home", "text": "Tối, An kể: có hôm vui, có hôm không. Mẹ nghe, tay vẫn nhặt rau. Rồi mẹ nói: “Ừ. Vậy là bình thường đó con.”"}
+		], "last": "An chưa ổn hẳn. Nhưng An không phải ổn một mình."},
+
+	{"id": "phong_khac", "wish": "leave", "title": "Một căn phòng khác", "tone": "kinh_di", "hint": "Rời đi, khi cửa gần khép", "if": [["shut", ">=", 12], ["step", "!=", "go"]],
+		"scenes": [
+			{"bg": "bus", "text": "An trả phòng, chuyển sang quận khác. Xa hơn, rẻ hơn, không ai biết An là ai. An nghĩ như vậy sẽ dễ hơn."},
+			{"pose": "lie", "text": "Đêm đầu tiên ở phòng mới, An nằm xuống, nhìn lên trần nhà.\n\nỞ góc trần có một vết ố, hình quạt nan."}
+		], "last": "Mười mét vuông. An đã mang nó theo."},
+	{"id": "thung_giay", "wish": "leave", "title": "Thùng giấy chưa mở", "tone": "buon", "hint": "Rời đi, khi cửa khép một nửa", "if": [["shut", ">=", 6], ["step", "!=", "go"]],
+		"scenes": [
+			{"pose": "tidy", "text": "An xếp đồ. Nhanh đến ngạc nhiên. Có thùng còn nguyên băng keo từ lần chuyển trước."},
+			{"bg": "bus", "text": "Trên xe, An nghĩ mãi xem trong cái thùng đó có gì. Không nhớ. Vậy mà An đã mang nó qua ba chỗ ở."}
+		], "last": "Ở chỗ mới, An đặt nó vào góc phòng. Vẫn chưa mở."},
+	{"id": "cay_but", "wish": "leave", "title": "Cây bút truyền tay", "tone": "vui", "hint": "Rời đi, sau khi mở được ngăn cuối dưới gầm cầu thang.", "if": [["flags.rid", ">=", 6]], "scenes": [{"pose": "tidy", "text": "An trả mọi thứ về đúng chỗ. Tấm ảnh gỡ lại thành chín mảnh. Dải giấy sau kệ bếp thay băng keo mới. Viên gạch vẫn để cho nó kêu."}, {"bg": "stairs", "text": "Cây bút nằm lại trong ngăn cuối, mực còn một phần ba. Đủ cho vài người nữa."}, {"bg": "stairs", "text": "Chị nhà bên đứng ở đầu cầu thang. “Tờ đầu tiên, để chị nhét hả?” An gật. Chị cất tờ giấy vào túi áo, vỗ vỗ hai cái."}], "last": "Tối mai, đèn phòng này sẽ chào một người chưa biết gì cả."},
+	{"id": "to_giay", "wish": "leave", "title": "Dưới khe cửa", "tone": "vui", "hint": "Rời đi, sau khi tìm đủ những tờ giấy của T.", "if": [["flags.note", ">=", 5]], "scenes": [{"pose": "tidy", "text": "Phòng trống lại như hôm đầu. An giấu tấm ảnh về dưới viên gạch bênh, đặt hũ muối vào giữa kệ cho nó trôi."}, {"pose": "door", "text": "Chiếc chìa khóa chỉ đỏ thì để lại trong hộp thiếc. An gửi chị nhà bên một tờ giấy gấp tư: “Đèn chớp hai lần là nó chào đấy.” Chị nhìn, không hỏi, cất vào ngăn kéo."}, {"bg": "stairs", "text": "Xuống tới tầng trệt, An nghe trên lầu có tiếng dép lạ, tiếng vali. Rồi rất nhỏ, tiếng giấy được mở ra."}], "last": "Có người vừa biết đèn phòng mình chớp mấy lần."},
+	{"id": "ba_dua", "wish": "leave", "title": "Ba đứa lên xe", "tone": "vui", "hint": "Rời đi cùng Gai và Mướp", "if": [["cat.where", "==", "room"], ["plant.owned", "==", true]],
+		"scenes": [
+			{"bg": "bus", "text": "Gai ngồi trong lòng An, thắt dây an toàn. Mướp ngồi trong lồng, phản đối bằng một nốt duy nhất, kéo dài mười hai cây số."},
+			{"bg": "bus", "text": "Bác tài hỏi chuyển nhà hả. An nhìn chậu cây, nhìn con mèo.\n“Dạ không. Nhà con đang ngồi đây hết rồi. Con chuyển phòng thôi.”"}
+		], "last": "Phòng mới rộng mười hai mét vuông. Mướp đi một vòng, thấy tạm được."},
+	{"id": "chia_khoa", "wish": "leave", "title": "Chìa khóa trên bàn", "tone": "vui", "hint": "Rời đi, nhẹ nhõm", 
+		"scenes": [
+			{"pose": "", "text": "An lau sàn lần cuối. Căn phòng trống nhìn rộng hơn lúc An mới tới, dù An nhớ là hôm đó nó chật lắm."},
+			{"bg": "stairs", "text": "Chú trông trọ cầm chìa khóa, cân cân trong tay.\n“Đèn phòng đó phải chớp hai cái mới sáng. Con có dặn người sau không?”"},
+			{"pose": "", "text": "An viết một mẩu giấy, dán cạnh công tắc: “Đợi nó một chút. Nó sẽ sáng.”"}
+		], "last": "Ra tới đầu ngõ, An quay lại nhìn đúng một lần."},
+
+	{"id": "lai_thu_hai", "wish": "none", "title": "Lại thứ Hai", "tone": "kinh_di", "hint": "Không mong gì, khi cửa gần khép", "if": [["shut", ">=", 12], ["step", "!=", "go"]],
+		"scenes": [
+			{"pose": "lie", "text": "Thứ hai. An đi làm, về, nằm xuống.\nThứ ba. An đi làm, về, nằm xuống."},
+			{"pose": "lie", "text": "Thứ tư.\n\nThứ năm.\n\nThứ hai."}
+		], "last": "Không có chuyện gì xảy ra cả. Suốt một năm."},
+	{"id": "troi", "wish": "none", "title": "Trôi", "tone": "buon", "hint": "Không mong gì, khi cửa khép một nửa", "if": [["shut", ">=", 6], ["step", "!=", "go"]],
+		"scenes": [
+			{"pose": "window", "text": "Có người hỏi dạo này sao rồi. An nghĩ thật lâu, tìm một chuyện để kể.\n“Vẫn vậy.”"},
+			{"pose": "window", "text": "Ngoài cửa sổ có chiếc lá trôi theo rãnh nước, mắc lại ở nắp cống, xoay vài vòng, rồi trôi tiếp. An nhìn nó cho tới khi khuất."}
+		], "last": "An không buồn hẳn. An chỉ không ở đâu cả."},
+	{"id": "ngay_khong_ai", "wish": "none", "title": "Một ngày không ai gọi", "tone": "vui", "hint": "Không mong gì, và quen với những tối yên", "if": [["quiet", ">=", 3]], "scenes": [{"pose": "lie", "text": "Chủ nhật. An dậy lúc mười giờ, không phải trả lời ai vì sao mười giờ."}, {"pose": "eat", "text": "Cả ngày không có cuộc gọi nào. Tới chiều An mới để ý, và thấy mình vừa có một ngày rất dài, theo nghĩa tốt."}, {"pose": "window", "text": "Tối, An nhắn cho mẹ: “Hôm nay con không làm gì hết.”\nMẹ trả lời: “Giỏi.”"}], "last": "Có những ngày không để kể. Chỉ để ở trong đó."},
+	{"id": "toi_binh_thuong", "wish": "none", "title": "Một tối bình thường", "tone": "vui", "hint": "Không mong gì, và thấy ổn", 
+		"scenes": [
+			{"pose": "sit", "text": "An thử nghĩ xem mình muốn gì, và không nghĩ ra. Không phải vì trống rỗng. Chỉ là tối nay không thiếu gì."},
+			{"pose": "lie", "text": "Đèn tắt. Nhà bên tắt tivi. Ngõ im dần, từng lớp một.\n\nAn ngủ lúc nào không hay."}
+		], "last": "Ngày mai là thứ Ba. Nghe cũng được."},
+
+	{"id": "so_goi_khuya", "wish": "help", "title": "Số gọi lúc nửa đêm", "tone": "vui", "hint": "Cần người ở cạnh, và đã thân với chị Linh", "if": [["end.linh", "==", true]],
+		"scenes": [
+			{"pose": "phone", "text": "1 giờ sáng. An gõ: “Chị ngủ chưa.” Rồi gửi luôn, trước khi kịp xóa."},
+			{"pose": "phone", "speaker": "Chị Linh", "text": "“Chưa. Sao vậy em?”\n“Em không ổn lắm.”\nBa giây sau, điện thoại đổ chuông."},
+			{"pose": "sit", "text": "Họ không nói chuyện gì quan trọng. Chị Linh kể về con chó hồi nhỏ. An nghe, lưng dựa tường, cho tới khi trời hơi sáng."}
+		], "last": "An lưu lại số đó, thêm một dấu sao."},
+	{"id": "cham_thoi", "wish": "help", "title": "Chậm thôi", "tone": "vui", "hint": "Dám nói là mình cần giúp", 
+		"scenes": [
+			{"bg": "stairs", "text": "An xuống gõ cửa phòng chú trông trọ. Lần này An là người gõ."},
+			{"bg": "stairs", "speaker": "Chú trông trọ", "text": "“Con mệt hả? Ừ. Vô đây ngồi. Chú đang coi đá banh, con không cần coi.”"},
+			{"pose": "", "text": "Hôm sau chú chở An đi khám. Người ta hỏi, An trả lời, câu được câu không. Họ hẹn An tuần sau quay lại.\n\nTuần sau, An quay lại."}
+		], "last": "Không có gì khỏi trong một đêm. Nhưng An đã nói ra thành tiếng."},
+
+		{"id": "bat_can", "wish": "lose", "title": "Cái bát cạn", "tone": "kinh_di", "secret": true, "heavy": true, "hint": "", "if": [["flags.knock", "==", "silent"], ["cat.where", "==", "room"], ["hid", ">=", 3]], "scenes": [{"pose": "away", "cat": "bowl", "text": "Bát của Mướp cạn từ hôm qua.\n\nMướp ngồi cạnh bát, đợi. An hay quên nhiều thứ, nhưng chưa bao giờ quên nó."}, {"pose": "away", "cat": "bowl", "text": "Nó gọi một tiếng. Rồi một tiếng nữa.\n\nTrong phòng vẫn còn mùi của An. Nhưng chỉ có một tiếng thở, là của nó."}, {"pose": "away", "cat": "door", "sfx": "go_cua", "text": "Cốc, cốc, cốc.\n\nMướp chạy ra cửa, kêu thật to.\n“Có con mèo kêu trong đó. Chắc An đang bận.”\n\nBước chân đi xuống."}, {"pose": "away", "cat": "phone", "text": "Điện thoại trên bàn sáng lên.\nMẹ: “Mai mẹ lên thăm con nha.”\n\nRồi hết pin. Căn phòng tối lại."}, {"pose": "away", "cat": "still", "text": "Mướp thôi không kêu nữa.\n\nNó nằm xuống chỗ An hay ngồi, cuộn thật nhỏ, như để chừa chỗ."}, {"pose": "away", "cat": "gone", "text": "Mẹ là người mở cửa. Cửa không hề khóa.\n\nAn đã tự kết thúc đời mình, vào một đêm không ai biết là đêm nào. Mướp đợi được thêm mấy hôm."}], "last": "An đã tin là không ai đợi mình. Có một con mèo, một người mẹ, một người gõ cửa. Họ vẫn đợi."},
+	{"id": "con_on", "wish": "lose", "title": "“Con ổn ạ”", "tone": "buon", "hint": "Thua, sau khi nói dối qua cánh cửa", "if": [["flags.knock", "==", "fine"]],
+		"scenes": [{"pose": "lie", "text": "“Con ổn ạ.”\n\nĐó là câu cuối cùng người ta nghe An nói. Ai cũng tin. An nói nghe thật lắm."}],
+		"last": "Căn phòng vẫn mười mét vuông. An vẫn ở trong đó, ổn, theo như mọi người biết."},
+	{"id": "dia_trong", "wish": "lose", "title": "Cái đĩa trống", "tone": "buon", "hint": "Thua, khi Mướp vẫn đang đợi", "if": [["cat.where", "!=", ""], ["cat.where", "!=", "helper"]],
+		"scenes": [{"pose": "lie", "text": "Có tiếng cào cửa. Rất khẽ. An nghe thấy.\n\nAn nghe thấy hết."}],
+		"last": "Cái đĩa trước cửa vẫn trống. An vẫn ở bên trong, cách nó một lớp gỗ."},
+	{"id": "khong_ai_dem", "wish": "lose", "title": "Không ai đếm nữa", "tone": "buon", "hint": "Thua, trong im lặng", 
+		"scenes": [{"pose": "lie", "text": "Cửa không khóa. Suốt thời gian đó, cửa không hề khóa.\n\nChỉ là không ai biết, kể cả An."}],
+		"last": "Căn phòng vẫn mười mét vuông. An vẫn ở trong đó. Chỉ là không ai gặp An nữa."}
+]}

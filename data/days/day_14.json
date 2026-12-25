@@ -1,0 +1,47 @@
+{
+	"title": "Chiếc bát đã vơi",
+	"weekday": "Chủ nhật",
+	"weather": "sunset",
+	"weather_text": "nắng muộn",
+	"nodes": {
+		"start": {"pose": "tidy", "text": "Chủ nhật. Nắng vào phòng được đúng bốn mươi phút, đi từ chân nệm tới chân bàn. An ngồi trên sàn, chưa định làm gì.", "next": [{"if": [["cat.where", "==", "room"]], "to": "room"}, {"if": [["cat.where", "==", "porch"]], "to": "porch"}, {"to": "helper"}]},
+		"room": {"text": "Có tiếng nhai hạt. Lần đầu tiên Mướp ăn lúc An còn ở trong phòng, tai xoay về phía An như một cái ăng ten. Ăn xong nó không lùi vào gầm bàn ngay.", "variants": [{"if": [["cat.stage", ">=", 1]], "text": "Có tiếng nhai hạt. Mướp ăn ngay trong khi An ngồi đó, không ngẩng lên lần nào. Ăn xong, nó đi ra chỗ có nắng, cách bàn chân An một gang tay, rồi nằm xuống."}], "choices": [
+			{"text": "Ngồi yên, không quay sang", "next": "r_still", "effects": [["add", "cat.trust", 2], ["stress", -5]]},
+			{"text": "Để bàn tay xuống sàn, cho nó tự tới", "next": "r_hand", "effects": [["add", "cat.trust", 1], ["stress", -4]]}
+		]},
+		"r_still": {"mini": {"kind": "sun", "title": "Dịch theo nắng"}, "text": "Nắng dịch thêm một viên gạch. Mướp dịch theo nắng. An dịch theo một chút, giả vờ là tê chân.", "next": "plant"},
+		"r_hand": {"mini": {"kind": "coax", "title": "Để tay xuống sàn", "guide": "Mắt nó nhắm thì giữ tay để đưa tới gần. Mắt mở thì thả ra, đứng yên."}, "text": "Nó nhìn bàn tay rất lâu. Rồi quay đi liếm lông.", "variants": [{"if": [["cat.stage", ">=", 1]], "text": "Mướp vươn cổ, chạm mũi vào đầu ngón tay. Lạnh và ướt. Chừng một giây. Rồi nó coi như chưa có gì xảy ra, và An cũng vậy."}, {"text": "Mướp nhìn bàn tay rất lâu, rồi quay đi liếm lông. Nhưng nó vẫn ở ngoài gầm bàn. Hôm nay vậy là được rồi."}], "next": "plant"},
+		"porch": {"bg": "porch", "text": "Cái đĩa ngoài hiên đã vơi. Mướp không ngồi cạnh hộp nữa mà ngồi ngay ngưỡng cửa, mặt quay ra ngoài, lưng quay vào phòng. Như người gác cổng.", "choices": [
+			{"text": "Để cửa mở, mời nó vào", "next": "p_in", "effects": [["cat_in"], ["stress", -4]]},
+			{"text": "Ngồi xuống bên này ngưỡng cửa", "next": "p_sit", "effects": [["add", "cat.trust", 2], ["stress", -5]]}
+		]},
+		"p_in": {"mini": {"kind": "coax", "title": "Mời nó vào phòng"}, "text": "Nó đứng dậy, quay người, đi vào như thể vốn định vậy từ trước. Rồi chọn gầm bàn. Ai cũng phải bắt đầu từ gầm bàn.", "next": "plant"},
+		"p_sit": {"bg": "porch", "text": "Hai cái lưng cách nhau một ngưỡng cửa. Ai đi ngang cũng nhìn. Chẳng ai trong hai đứa thấy phiền.", "next": "plant"},
+		"helper": {"pose": "phone", "speaker": "Chú trông trọ", "text": "“Bà Sáu gửi con coi nè.”\nTrong ảnh, Mướp ngủ ngửa trên ghế mây, bốn chân chổng lên trời, khô ráo và không còn gầy nữa.", "next": "h_pic", "effects": [["msg", "tu", "Bà Sáu gửi con coi nè. (ảnh: Mướp ngủ ngửa trên ghế mây)"], ["stress", -5], ["mem", "cat_photo", "Tấm ảnh Mướp ngủ ngửa trên ghế mây nhà bà Sáu."]]},
+		"plant": {"text": "Còn bậu cửa sổ thì có con chim hay đậu dây điện. Hôm nay nó đậu hẳn xuống mép cửa, ngó vào, mổ thử mặt gỗ rồi bay. An chưa kịp thở.", "variants": [{"if": [["plant.owned", "==", true], ["plant.health", "==", "attention"], ["plant.over", ">=", 2]], "text": "An ngó sang Gai. Thân nó mềm và nhạt màu, đất vẫn còn ướt. Chưa muộn: để yên vài hôm cho đất khô là nó đỡ. Bà bán cây cũng chỉ được thêm, nếu An muốn hỏi."}, {"if": [["plant.owned", "==", true], ["plant.health", "==", "attention"]], "text": "An ngó sang Gai. Thân nó hơi nhăn, đất đã khô mấy hôm. Chưa muộn: tưới một lần cho đẫm là nó căng lại. Bà bán cây cũng chỉ được thêm, nếu An muốn hỏi."}, {"if": [["plant.owned", "==", true], ["plant.day", "<=", 9]], "text": "An ngó sang Gai. Trên ngọn có một vệt xanh nhạt hơn phần còn lại, mới tinh, bé bằng đầu tăm. Không biết nó có từ hôm nào."}, {"if": [["plant.owned", "==", true]], "text": "An ngó sang Gai. Nó vẫn còn lạ chỗ, nhưng đứng thẳng, hơi nghiêng về phía có nắng."}], "next": "eve"},
+		"h_pic_1": {"text": "Tới nơi thì nó đã đổi sang nằm sấp. Bà Sáu bảo trễ một phút. An ngồi lại mười phút.", "next": "plant"},
+		"h_pic_2": {"text": "“Lấy đi, chú còn hai chục tấm.” Rồi chú gửi đủ hai chục tấm.", "next": "plant"},
+		"h_pic_3": {"text": "Tấm ảnh nằm trong máy, giữa một tờ hóa đơn và một ảnh chụp nhầm sàn nhà.", "next": "plant"},
+		"h_pic": {"text": "An phóng to tấm ảnh, nhìn mấy cái đệm chân.", "choices": [
+			{"text": "Xuống tầng trệt coi tận mắt", "next": "h_pic_1", "effects": [["open", 1], ["stress", -3]]},
+			{"text": "Nhắn: “Con xin tấm này nha.”", "next": "h_pic_2", "effects": [["stress", -3]]},
+			{"text": "Lưu lại, không nói gì", "next": "h_pic_3", "effects": [["stress", -2]]}
+		]},
+		"eve_1": {"mini": {"kind": "sun", "title": "Nằm vào chỗ có nắng"}, "text": "Mười phút đó An không làm gì cả. Làm rất kỹ."},
+		"eve_2": {"text": "Kể xong mới nhận ra chuyện chẳng có gì. Mẹ hỏi tiếp: “Rồi sao nữa?”"},
+		"eve_3": {"text": "Mười một nhà, ba con chó, một dàn mướp. An đi chậm, vì không có ai phải đi kịp."},
+		"eve": {"text": "Nắng còn chừng mười phút nữa thì tắt.", "choices": [
+			{"text": "Nằm luôn vào chỗ có nắng", "next": "eve_1", "effects": [["stress", -5]]},
+			{"text": "Gọi mẹ, kể chuyện vừa thấy", "next": "eve_2", "effects": [["open", 1], ["stress", -3]]},
+			{"text": "Đi một vòng quanh xóm, một mình", "next": "eve_3", "effects": [["stress", -4], ["put", "flags.walk", true]]}
+		]}
+	},
+	"night": [
+		{"text": "Có những thứ vẫn lớn lên, vẫn no, vẫn ngủ ngon, trong lúc An bận nhìn chỗ khác.\n\nAn thấy nhẹ người vì điều đó."}
+	],
+	"journal": [
+		{"if": [["cat.where", "==", "room"]], "text": "Mướp ăn trong lúc mình ngồi đó."},
+		{"if": [["cat.where", "==", "porch"]], "text": "Mướp ngồi gác cửa cho mình."},
+		{"text": "Mướp ngủ ngửa, bốn chân chổng lên trời."}
+	]
+}

@@ -1,0 +1,54 @@
+{
+	"title": "Sáu người",
+	"nodes": {
+		"start": {
+			"pose": "sit",
+			"text": "Đèn, Nồi, Dép, Cây, Đàn, Chị. Xếp xong thì chỉ còn một câu để hỏi, và người cần hỏi ở cách một bức tường.",
+			"next": "door",
+			"effects": [
+				[
+					"put",
+					"flags.rid",
+					4
+				]
+			]
+		},
+		"door": {
+			"pose": "door",
+			"speaker": "Chị nhà bên",
+			"text": "“Ừ. Chị ở phòng đó tám tháng. Rồi bên này trống, chị dọn qua, khỏi phải gói bát.”",
+			"choices": [
+				{
+					"text": "“Sao chị không nói từ đầu?”",
+					"next": "why",
+					"effects": [
+						[
+							"open",
+							1
+						]
+					]
+				},
+				{
+					"text": "“Vậy chị là T.?”",
+					"next": "you",
+					"effects": [
+						[
+							"open",
+							1
+						]
+					]
+				}
+			]
+		},
+		"why": {
+			"pose": "door",
+			"speaker": "Chị nhà bên",
+			"text": "“Nói từ đầu thì em đâu có cạy gạch.” Chị gõ nhẹ lên khung cửa. “Tối mai chị gõ. Nghe cho kỹ, chị không gõ lại nhiều đâu.”"
+		},
+		"you": {
+			"pose": "door",
+			"speaker": "Chị nhà bên",
+			"text": "“Một phần thôi.” Chị khép cửa được nửa chừng thì ló ra lại. “Tối mai chị gõ. Đếm cho kỹ nha.”"
+		}
+	}
+}

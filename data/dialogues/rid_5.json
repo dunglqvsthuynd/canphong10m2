@@ -1,0 +1,49 @@
+{
+	"title": "Tường nói",
+	"nodes": {
+		"start": {
+			"pose": "read_bed",
+			"text": "TẤT CẢ LÀ T. An đọc đi đọc lại. Rồi lấy mấy tờ giấy cũ ra xếp thành hàng. Ba chữ T., ba kiểu móc khác nhau.",
+			"choices": [
+				{
+					"text": "Gõ lại: hai, một, hai",
+					"next": "knock",
+					"effects": [
+						[
+							"open",
+							1
+						],
+						[
+							"put",
+							"flags.rid",
+							5
+						]
+					]
+				},
+				{
+					"text": "Ngồi nhìn ba chữ T.",
+					"next": "look",
+					"effects": [
+						[
+							"put",
+							"flags.rid",
+							5
+						],
+						[
+							"stress",
+							-4
+						]
+					]
+				}
+			]
+		},
+		"knock": {
+			"pose": "read_bed",
+			"text": "Bên kia im một nhịp. Rồi có tiếng cười nhỏ, và một câu nói xuyên tường: “Còn ngăn cuối. Ổ đó tự đổi số, chị muốn chỉ cũng không chỉ được.”"
+		},
+		"look": {
+			"pose": "read_bed",
+			"text": "Tờ cháy nồi chữ nghiêng. Tờ dưới khe cửa chữ tròn. Bên kia tường có tiếng nói vọng qua: “Còn ngăn cuối. Ổ đó tự đổi số, chị muốn chỉ cũng không chỉ được.”"
+		}
+	}
+}

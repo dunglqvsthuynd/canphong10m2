@@ -1,0 +1,45 @@
+{
+	"title": "Đèn sáng sau hai lần chớp",
+	"weekday": "Thứ hai",
+	"weather": "clear",
+	"weather_text": "trời quang",
+	"flicker": true,
+	"start_in_dark": true,
+	"nodes": {
+		"start": {"text": "An mở cửa phòng. Đèn tuýp chớp hai lần rồi mới sáng. Ba thùng giấy từ hôm chuyển đến vẫn nằm nguyên ở góc.", "next": "work"},
+		"work": {"text": "Hôm nay là ngày đi làm đầu tiên. An đã cười đủ, gật đầu đủ, nói “dạ em hiểu rồi” cả những lúc chưa hiểu. Giày để ngay ngắn ở cửa, như thể có ai sắp kiểm tra.", "next": "msg", "effects": [["msg", "mom", "Đi làm vui không con?"]]},
+		"msg": {"speaker": "Mẹ", "pose": "phone", "text": "“Đi làm vui không con?”", "choices": [
+			{"text": "“Vui lắm mẹ.”", "next": "happy", "effects": [["close", 1], ["put", "flags.mom_first", "happy"], ["reply", "mom", "Vui lắm mẹ."]]},
+			{"text": "“Con hơi mệt.”", "next": "tired", "effects": [["open", 2], ["put", "flags.mom_first", "tired"], ["reply", "mom", "Con hơi mệt."], ["msg", "mom", "Ăn gì chưa con?"], ["stress", -3]]},
+			{"text": "Để đó đã", "next": "later", "effects": [["put", "flags.mom_first", "later"]]}
+		]},
+		"happy": {"pose": "phone", "text": "Gửi rồi. An nhìn hai chữ “vui lắm” thêm một lát, rồi tắt màn hình.", "next": "eve"},
+		"tired": {"speaker": "Mẹ", "pose": "phone", "text": "“Ăn gì chưa con?”\nMẹ không hỏi mệt vì sao. An thấy vậy cũng dễ trả lời hơn.", "choices": [
+			{"text": "“Con sắp ăn đây.”", "next": "eve", "effects": [["reply", "mom", "Con sắp ăn đây."]]},
+			{"text": "“Con lười nấu quá mẹ.”", "next": "lazy", "effects": [["open", 1], ["add", "flags.honest", 1], ["reply", "mom", "Con lười nấu quá mẹ."], ["msg", "mom", "Lười thì luộc quả trứng."]]},
+			{"text": "Đọc rồi để đó, lát tính", "next": "eve"}
+		]},
+		"later": {"text": "An úp điện thoại xuống bàn. Nó nằm yên ở đó.", "next": "eve"},
+		"guide": {"text": "Còn cả buổi tối. Chạm vào bếp, nhà tắm, tấm nệm hay bất cứ thứ gì trong phòng. Một tối đủ sức cho ba việc, làm ít hơn cũng được. Muốn ngủ lúc nào thì ngủ."},
+		"lazy": {"speaker": "Mẹ", "pose": "phone", "text": "“Lười thì luộc quả trứng.”\nKèm một cái mặt cười kiểu cũ, có hai dấu ngoặc.", "next": "eve"},
+		"eve_1": {"text": "Chú gật gù: “Đầu ngõ có cơm tấm, bán tới chín giờ.” Rồi đi tiếp. Vậy là có một người biết An chưa ăn.", "next": "guide"},
+		"eve_2": {"text": "Tiếng dép đứng lại một nhịp rồi xa dần. An thở ra. Đèn trong phòng vẫn sáng, nhìn từ ngoài thấy rõ.", "next": "guide"},
+		"eve_3": {"text": "“Ờ, cứ thong thả.” Chú không hỏi thêm. An treo áo đi làm lên móc, tay áo vẫn còn nếp gấp.", "next": "guide"},
+		"eve": {"text": "Ngoài hành lang có tiếng dép, rồi tiếng chú trông trọ hỏi vọng vào: “Đứa mới dọn tới ăn cơm chưa?”", "choices": [
+			{"text": "Ló đầu ra: “Dạ chưa ạ.”", "next": "eve_1", "effects": [["open", 1]]},
+			{"text": "Nín thở, giả vờ không có nhà", "next": "eve_2", "effects": [["close", 1]]},
+			{"text": "“Dạ con đang dở tay ạ.”", "next": "eve_3", "effects": [["stress", -2]]}
+		]}
+	},
+	"phone": [
+		{"if": [["flags.mom_first", "==", "later"]], "thread": "mom", "label": "Trả lời mẹ", "ref": "mom_late"}
+	],
+	"night": [
+		{"text": "An nằm nhìn trần nhà. Có một vệt ố hình cái quạt nan.\n\n“Mai chắc cũng giống hôm nay.”"}
+	],
+	"journal": [
+		{"if": [["flags.mom_first", "==", "tired"]], "text": "Ngày đầu đi làm. Đã nói với mẹ là mình mệt."},
+		{"if": [["done", "has", "cook"]], "text": "Ngày đầu đi làm. Có ăn tối."},
+		{"text": "Ngày đầu đi làm. Đèn phòng phải chớp hai lần mới sáng."}
+	]
+}

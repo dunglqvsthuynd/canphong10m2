@@ -1,0 +1,43 @@
+{
+	"title": "Tiếng meo ngoài hiên",
+	"weekday": "Thứ hai",
+	"weather": "rain",
+	"weather_text": "mưa lớn",
+	"effects": [["stress", 8]],
+	"nodes": {
+		"start": {"text": "Mưa từ lúc tan làm. An đứng dưới mái hiên giũ ô, nước chảy thành vũng quanh đôi giày. Vừa khép cửa lại thì có tiếng kêu ở ngoài. Nhỏ, khàn, và ngắt quãng.", "next": "see"},
+		"see": {"bg": "porch", "text": "(Có tiếng mèo ngoài cửa.)\nMột con mèo mướp gầy, lông bết lại vì nước, ngồi sát chân tường. Nó không chạy. Nó nhìn An như đang cân nhắc.", "choices": [
+			{"text": "Trải khăn, mở rộng cửa", "next": "in", "effects": [["open", 1], ["cat_in"], ["put", "flags.cat_first", "room"]]},
+			{"text": "Để đồ ăn và hộp giấy khô ngoài hiên", "next": "porch", "effects": [["open", 1], ["put", "cat.where", "porch"], ["put", "flags.cat_first", "porch"], ["add", "cat.trust", 1]]},
+			{"text": "Nhờ chú trông trọ tìm chỗ trú cho nó", "next": "helper", "effects": [["open", 1], ["put", "cat.where", "helper"], ["put", "flags.cat_first", "helper"], ["msg", "tu", "Chú kiếm được cái thúng với mền cũ rồi. Tối nay cho nó ngủ dưới gầm cầu thang, khô lắm."]]},
+			{"text": "Khép cửa lại, vào phòng", "next": "shut", "effects": [["put", "cat.where", "helper"], ["put", "flags.cat_first", "ignored"]]}
+		]},
+		"in": {"mini": {"kind": "coax", "title": "Dụ con mèo vào"}, "text": "Nó lao qua ngưỡng cửa, trượt chân trên sàn gạch, rồi chui tọt vào gầm bàn. Trên khăn chỉ có đúng một dấu chân.", "next": "in2"},
+		"in2": {"speaker": "An", "text": "“Ừ. Ở đó cũng được.”\nTừ gầm bàn chỉ thấy hai đốm sáng. An không với tay vào. Mèo mướp thì gọi là Mướp, tạm vậy.\n\n(Chạm vào Mướp để chăm. Nó cần thời gian, không cần bị kéo ra.)", "next": "eve"},
+		"porch": {"mini": {"kind": "coax", "title": "Đặt đồ ăn xuống cho nó"}, "bg": "porch", "text": "An đặt cái hộp nằm nghiêng, bên trong lót giấy báo, cạnh đó là nắm cơm trộn cá. Con mèo chỉ bước tới khi An đã lùi hẳn vào trong. Nó ăn nhanh, mắt vẫn canh cánh cửa.", "next": "porch2"},
+		"porch2": {"speaker": "An", "text": "“Mướp. Gọi tạm vậy nhé.”\nAn nói qua khe cửa.\n\n(Chạm vào cửa ra vào để để thêm đồ ăn, hoặc mời Mướp vào khi muốn.)", "next": "eve"},
+		"helper": {"bg": "porch", "speaker": "Chú trông trọ", "text": "“Con này chú thấy mấy bữa nay rồi. Để đó chú lo, sáng chú hỏi quanh xóm coi của ai.”\nChú bế nó lên, gọn như bế cái áo ướt. Nó để yên.", "next": "helper2"},
+		"helper2": {"text": "Hành lang còn một vệt nước nhỏ dẫn xuống cầu thang. An lau nó bằng chân, rồi đứng thêm một lúc nghe mưa.", "next": "eve"},
+		"shut": {"text": "An khép cửa. Tiếng kêu thêm hai lần, rồi có tiếng dép của chú trông trọ: “Tội, ướt hết trơn.” Tiếng dép đi xuống cầu thang, lần này chậm hơn.", "next": "eve"},
+		"eve_1": {"mini": {"kind": "catch", "title": "Gom đồ phơi", "look": "cloth", "line": "catch_cloth", "guide": "Chạm vào cái nào đang có vòng vàng, trước khi nó ướt sũng."}, "text": "Bảy cái áo, một cái khăn, và một chiếc vớ lẻ. Sáng mai sẽ có người thắc mắc ai gom."},
+		"eve_2": {"mini": {"kind": "rain", "title": "Nghe mưa bên cửa sổ"}, "text": "Đồ của người ta thì người ta lo. An đứng nghe mưa đổi giọng từ mái tôn sang mái ngói."},
+		"eve_3": {"text": "Bài hát to hơn mưa. An nghe lại nó bốn lần để khỏi phải chọn bài khác."},
+		"eve": {"text": "Mưa chưa có vẻ gì là tạnh. Ngoài hành lang, dây đồ phơi của ai đó đang ướt dần từ đầu này sang đầu kia.", "choices": [
+			{"text": "Ra gom giúp vào chỗ khô", "next": "eve_1", "effects": [["open", 1]]},
+			{"text": "Đứng ở cửa sổ nghe mưa", "next": "eve_2", "effects": [["stress", -4]]},
+			{"text": "Đeo tai nghe, vặn lớn", "next": "eve_3", "effects": [["stress", -3]]}
+		]}
+	},
+	"night": [
+		{"if": [["cat.where", "==", "room"]], "text": "Trong bóng tối có tiếng liếm lông, đều đều, rồi ngừng khi An trở mình.\n\n“Hình như ngoài mình ra, còn có ai đó không thích tiếng mưa lớn.”"},
+		{"if": [["cat.where", "==", "porch"]], "text": "Mưa đập vào mái tôn. Ngoài hiên, cái hộp giấy kêu sột soạt một lần rồi thôi.\n\n“Hình như ngoài mình ra, còn có ai đó không thích tiếng mưa lớn.”"},
+		{"if": [["flags.cat_first", "==", "ignored"]], "text": "Dưới tầng trệt có tiếng chú trông trọ dỗ con mèo ăn. An nằm nghe mưa, và nghe cả tiếng đó.\n\n“Có người lo rồi. Tối nay không phải mình.”"},
+		{"text": "Chú trông trọ gõ cửa báo nó ngủ rồi. An nằm nghe mưa, thấy dễ nghe hơn lúc nãy.\n\n“Hình như ngoài mình ra, còn có ai đó không thích tiếng mưa lớn.”"}
+	],
+	"journal": [
+		{"if": [["cat.where", "==", "room"]], "text": "Có một con mèo dưới gầm bàn. Gọi tạm là Mướp."},
+		{"if": [["cat.where", "==", "porch"]], "text": "Có một con mèo ngoài hiên. Gọi tạm là Mướp."},
+		{"if": [["flags.cat_first", "==", "ignored"]], "text": "Mưa lớn. Có con mèo ngoài hiên, chú trông trọ bế xuống rồi."},
+		{"text": "Mưa lớn. Con mèo ngoài hiên đã có chỗ ngủ khô."}
+	]
+}

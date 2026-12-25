@@ -1,0 +1,51 @@
+{
+	"traces": {
+		"pot": {"pose": "", "text": "Cái nồi hôm qua vẫn ngâm trong thau. Nước đã ngả màu trà, đáy nồi thì chưa chịu đổi ý."},
+		"fruit": {"pose": "", "text": "Tay nắm cửa có treo một bịch quýt, kẹp mẩu giấy: “Cảm ơn người gom đồ. Chiếc vớ lẻ là của tui.”"},
+		"fruit_wet": {"pose": "", "text": "Tay nắm cửa có treo một bịch quýt, kẹp mẩu giấy: “Ướt có mấy cái thôi. Cảm ơn người gom đồ nha.”"},
+		"dent": {"pose": "", "text": "Trên nệm có một chỗ lõm tròn, còn ấm. Mướp ngồi dưới sàn, nhìn sang hướng khác."},
+		"bed": {"pose": "", "text": "Mướp nằm sẵn trên nệm, ngay chỗ An hay duỗi chân. An đứng nhìn một lúc, rồi quyết định tối nay sẽ nằm chéo."},
+		"linh_file": {"pose": "phone", "text": "Chị Linh nhắn: “File kho gửi rồi nha.” Lần trước tin của chị có cả tên, chỗ ngồi và một câu hỏi thăm."},
+		"linh_lunch": {"pose": "phone", "text": "Trong máy còn tin của chị Linh từ trưa: “Trưa nay chị ăn trước nha.” Không có câu nào kể về canh."}
+	},
+	"riddles": [
+		{"hunt": "Tủ gầm cầu thang còn một ngăn có ổ số", "note": "Ngăn dưới: 2 – 8 – 1 – 9. Bên trong là chín mảnh ảnh xé."},
+		{"hunt": "Ghép chín mảnh ảnh trên bàn", "note": "Trên ảnh: “Bật đủ chín cái rồi đọc tường.”"},
+		{"hunt": "Hộp cầu dao ngoài hành lang", "note": "Tường hành lang: sáu người, ai vào trước, ai vào sau."},
+		{"hunt": "Xếp lại sáu người theo dòng chữ trên tường", "note": "Đèn, Nồi, Dép, Cây, Đàn, rồi tới Chị nhà bên."},
+		{"hunt": "Chị nhà bên hẹn tối nay sẽ gõ tường", "note": "Tường nói: tất cả là T."},
+		{"hunt": "Ngăn cuối cùng dưới gầm cầu thang", "note": "Tờ giấy viết chung và một cây bút bi. Tới lượt An."}
+	],
+	"steps": [
+		{"note": "", "task": "", "hunt": "Có gì đó dưới khe cửa", "tease": ""},
+		{"note": "Đèn chớp hai lần là nó chào. Chớp ba lần thì gõ vào tường.", "task": "Nấu một bữa không cháy", "hunt": "Tìm sau kệ bếp", "tease": "Trong bếp có tiếng hũ muối tự trôi trên kệ, rồi chạm vào cái gì đó bằng giấy."},
+		{"note": "Cháy nồi: ngâm nước, đừng khóc. Hết muối: gõ nhà bên.", "task": "Dọn một góc phòng", "hunt": "Tìm viên gạch bênh dưới sàn", "tease": "An trở mình. Dưới sàn, một viên gạch kêu lạch cạch, dù không ai giẫm lên."},
+		{"note": "Khóa chỉ đỏ mở được một thứ ở tầng trệt.", "task": "Ngồi bên cửa sổ cho đủ lâu", "hunt": "Có vệt chữ trên kính cửa sổ", "tease": "Đèn đường hắt qua cửa sổ. Trên kính như có ai từng viết gì đó."},
+		{"note": "Trên kính: 2 – 1 – 2. Mũi tên chỉ vào bức tường cạnh nệm.", "task": "", "hunt": "Đèn vừa chớp ba lần. Gõ vào tường cạnh nệm", "tease": "Đèn tắt rồi mà còn chớp thêm. Một, hai… ba."},
+		{"note": "Chín người từng ở phòng này. Tủ gỗ dưới gầm cầu thang, chìa khóa chỉ đỏ.", "task": "", "hunt": "", "tease": ""}
+	],
+	"lines": {
+		"stove": {"good": ["Lửa vừa tới, nước vừa sôi. An nhấc nồi xuống đúng lúc, và hơi tự hào vì không ai thấy.", "Không cháy, không trào. An gật đầu với cái nồi."], "ok": ["Có một lúc nước suýt trào. An thổi phù phù, như thể có tác dụng.", "Hơi quá lửa, đáy nồi sẫm đi một chút. Vẫn là bữa tối."], "bad": ["Khét. Khói lên tới đèn. An mở cửa sổ, quạt bằng nắp hộp bánh, rồi ăn phần phía trên.", "Đáy nồi đen thui. An cạo thử, cái muỗng thua. Phần còn ăn được thì vẫn ăn được."]},
+		"slice": {"good": ["Bốn nhát, năm lát đều tăm tắp. Uổng là không có ai để khoe."], "ok": ["Có lát dày lát mỏng. Lát dày chấm được nhiều sữa hơn."], "bad": ["Lát đầu mỏng như tờ giấy, lát cuối bằng nửa ổ bánh. An gọi đó là hai món."]},
+		"unpack": {"good": ["Món nào vào chỗ nấy, không phải nhấc lại lần nào."], "ok": ["Có một món đi nhầm chỗ, rồi tự thấy mà quay về."], "bad": ["Cái chảo đứng ở chỗ quyển sách một lúc lâu. Trông cũng hợp, nhưng thôi."]},
+		"rain": {"good": ["Giọt của An về trước nửa gang tay. Giọt kia tan luôn vào mép kính, chắc là dỗi."], "ok": ["Hai giọt nhập làm một ngay trước vạch. An tính là hòa."], "bad": ["Giọt của An đứng lại nghỉ giữa đường. An hiểu nó."]},
+		"lights": {"good": ["An nhớ đúng cửa nào sáng trước, cửa nào sáng sau. Bốn nhà lạ, giờ hơi quen."], "ok": ["An nhầm một nhà, rồi nhớ ra. Nhà đó hay bật đèn trễ."], "bad": ["Cửa nào sáng trước An chịu. Bốn nhà đó chắc cũng không nhớ An."]},
+		"pairs": {"good": ["An nhớ món nào nằm ở đâu, nhanh hơn nhớ tên đồng nghiệp."], "ok": ["Bốn món đồ, lật qua lật lại vài lượt mới khớp."], "bad": ["Cái thảm trốn rất kỹ. Lật gần hết tờ rao mới thấy đủ đôi."]},
+		"catch_paper": {"good": ["Gió lùa một cái, giấy bay khắp phòng. An chụp được cả sáu tờ, không rơi tờ nào."], "ok": ["Giấy bay khắp phòng. An chụp được một nửa, nửa kia tự hạ cánh dưới gầm bàn."], "bad": ["Giấy bay khắp phòng. An đứng nhìn chúng đáp xuống, tờ nào cũng có vẻ biết mình đi đâu."]},
+		"catch_cloth": {"good": ["An gom kịp hết, chưa cái nào ướt quá cổ tay."], "ok": ["Vài cái đã nặng nước. An vắt tạm rồi treo vào trong."], "bad": ["Mưa nhanh hơn An. Cái nào cũng ướt, nhưng cái nào cũng đã vào chỗ khô."]},
+		"catch_pen": {"good": ["An chặn được cả năm cây, cây cuối cùng bằng đầu gối."], "ok": ["Có cây dừng lại, có cây chui xuống gầm nệm."], "bad": ["Năm cây bút đi năm nơi. An đợi chúng lăn xong rồi mới nhặt."]},
+		"photo": {"good": ["Tấm thứ mấy không nhớ, nhưng có một tấm đứng thẳng."], "ok": ["Tấm nào cũng hơi nghiêng. Nghiêng ít thì coi như thẳng."], "bad": ["Trong ảnh, căn phòng như đang trên một con tàu."]},
+		"carry": {"good": ["Không rơi hạt đất nào, kể cả ở khúc cua cầu thang."], "ok": ["Ở khúc cua cầu thang, cái chậu suýt đi trước An một bước."], "bad": ["Đất vãi vài chỗ dọc cầu thang. An quay lại quét sau."]},
+		"coax": {"good": ["Nó nhìn thì An dừng, nó nhắm mắt thì An nhích. Cả hai đều làm như không có gì."], "ok": ["Có lúc An nhích hơi sớm. Nó thấy, và để yên."], "bad": ["An vội. Nó lùi lại, rồi cả hai cùng đợi thêm một lúc."]},
+		"count": {"good": ["An đếm một lần là đúng."], "ok": ["An đếm lệch một nhà, phải đếm lại."], "bad": ["Đèn bật rồi tắt, An đếm tới lần thứ ba."]},
+		"cut": {"good": ["Đường dao đi đúng nét bút chì."], "ok": ["Dao trượt một chỗ, thành ra có một góc hơi vểnh."], "bad": ["Đường dao đi theo ý nó. An dán thêm một miếng băng keo."]},
+		"pet": {"good": ["Suốt đường đi An để tay trên lưng nó. Một lúc sau dưới lòng bàn tay có tiếng máy nổ rất nhỏ."], "ok": ["Trên đường đi, An vuốt hơi nhanh, nó gồng lên. Chậm lại thì nó thôi gồng."], "bad": ["Trên đường đi, nó gồng cả lưng. Chắc tay An cũng đang run."]},
+		"split": {"good": ["Hai phần bằng nhau tới từng muỗng."], "ok": ["Một phần hơn phần kia chừng một muỗng. An nhìn, rồi để vậy."], "bad": ["Một phần no, một phần đói. An phải xúc qua xúc lại."]},
+		"tune": {"good": ["Vặn một chút là hết rè."], "ok": ["Rè một lúc, rồi giọng hát hiện ra."], "bad": ["Rè rất lâu. An nghe tiếng rè cũng quen, rồi mới tới bài hát."]},
+		"nod": {"good": ["An gật đúng những chỗ cần gật. Chị kể hăng hơn hẳn."], "ok": ["Có chỗ An gật hơi sớm. Chị vẫn kể tiếp."], "bad": ["An gật lệch nhịp. Chị dừng lại hỏi “Em nghe kịp không?”, rồi cười, kể lại từ đầu."]},
+		"sun": {"good": ["Nắng đi tới đâu, An lăn theo tới đó."], "ok": ["Có lúc nắng bỏ An lại nửa viên gạch."], "bad": ["Nắng đi nhanh hơn An. Nằm trong bóng râm cũng được."]},
+		"peel": {"good": ["Bốn miếng băng keo ra gọn, tờ giấy còn nguyên. An gấp lại, bỏ vào túi."], "ok": ["Một góc giấy rách theo miếng băng keo. An gấp phần còn lại, bỏ vào túi."], "bad": ["Mấy góc giấy ở lại với bức tường. Phần có hình con mèo thì còn, An bỏ vào túi."]},
+		"wand": {"good": ["An kéo cục len sát mũi nó mà không để mất. Hai đứa cùng thở."], "ok": ["Mướp bắt được đôi lần, ôm một chút rồi trả."], "bad": ["Mướp bắt được liên tục. An xin thua."]},
+		"pour": {"good": ["Nước dừng đúng vạch. Đất sẫm đều, không giọt nào rơi ra ngoài."], "ok": ["Lệch một chút so với vạch. Gai không ý kiến."], "bad": ["Nước tràn ra đĩa lót, chảy xuống bậu. An lau bằng vạt áo."]}
+	}
+}

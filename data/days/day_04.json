@@ -1,0 +1,47 @@
+{
+	"title": "Cái cốc của mình",
+	"weekday": "Thứ năm",
+	"weather": "rain",
+	"weather_text": "mưa nhỏ",
+	"effects": [["stress", 6]],
+	"nodes": {
+		"start": {"text": "Mưa nhỏ, chỉ đủ ướt vai áo. An tìm khăn khô, nhớ ra nó nằm trong thùng giấy thứ nhất. Băng keo dán kỹ quá, phải dùng chìa khóa rạch.", "next": "box", "effects": [["put", "flags.box_open", true]]},
+		"box": {"text": "Dưới lớp khăn là chiếc cốc men xanh vẫn dùng ở nhà, một tấm ảnh cũ và quyển sổ bìa xanh còn trắng gần hết. Mẹ gói từng thứ bằng giấy báo.", "choices": [
+			{"text": "Lấy chiếc cốc ra dùng", "next": "mug_place", "effects": [["put", "flags.box_pick", "mug"]]},
+			{"text": "Bày tấm ảnh lên", "next": "photo_place", "effects": [["put", "flags.box_pick", "photo"]]},
+			{"text": "Chỉ lấy quyển sổ, cất đồ còn lại", "next": "book", "effects": [["put", "flags.box_pick", "book"]]}
+		]},
+		"mug_place": {"text": "Quai cốc sứt một miếng nhỏ, vừa đúng chỗ ngón cái. Để ở đâu nhỉ?", "choices": [
+			{"text": "Trên bàn", "next": "mug_done", "effects": [["item", "mug", "table"]]},
+			{"text": "Bậu cửa sổ", "next": "mug_done", "effects": [["item", "mug", "sill"]]},
+			{"text": "Kệ bếp", "next": "mug_done", "effects": [["item", "mug", "shelf"]]}
+		]},
+		"mug_done": {"text": "An rót nước vào, uống thử. Nước vẫn là nước. Nhưng cầm quen tay.", "effects": [["mem", "mug", "Chiếc cốc sứt quai, vừa đúng chỗ ngón cái."]], "next": "book_too"},
+		"photo_place": {"text": "Trong ảnh, An bảy tuổi, nheo mắt vì nắng, tay cầm que kem đã chảy. Mẹ đứng sau, chỉ chụp được nửa người.", "choices": [
+			{"text": "Dựng trên bàn", "next": "photo_done", "effects": [["item", "photo", "table"]]},
+			{"text": "Kệ bếp", "next": "photo_done", "effects": [["item", "photo", "shelf"]]},
+			{"text": "Dán lên tường cạnh cửa sổ", "next": "photo_done", "effects": [["item", "photo", "wall"]]}
+		]},
+		"photo_done": {"text": "An chỉnh lại cho thẳng. Lùi ra nhìn. Chỉnh thêm lần nữa.", "effects": [["mem", "photo", "Tấm ảnh năm bảy tuổi, que kem đã chảy hết."]], "next": "book_too"},
+		"book_too": {"text": "Quyển sổ thì để cạnh gối. Mấy dòng ghi tạm sau tờ biên nhận giờ có chỗ chép lại.", "next": "eve"},
+		"book": {"text": "An gói chiếc cốc và tấm ảnh lại như cũ. Quyển sổ để cạnh gối. Mấy dòng ghi tạm sau tờ biên nhận giờ có chỗ chép lại.", "effects": [["mem", "book", "Quyển sổ bìa xanh, trang đầu chép lại từ một tờ biên nhận."]], "next": "eve"},
+		"eve_1": {"text": "Chữ A hơi nghiêng. An tô lại cho thẳng, thành ra đậm gấp đôi."},
+		"eve_2": {"text": "“Đi đâu cũng nhớ mang áo khoác.” Viết ra giấy thì nghe như một lời dạy lớn."},
+		"eve_3": {"text": "Trang đầu để trắng. Người ta bảo vậy thì đỡ sợ viết sai."},
+		"eve": {"text": "An mở trang đầu. Giấy hơi ngả vàng, mùi như ngăn tủ ở nhà.", "choices": [
+			{"text": "Viết tên mình thật to", "next": "eve_1", "effects": [["put", "flags.page", "name"], ["stress", -2]]},
+			{"text": "Chép lại một câu hay nghe ở nhà", "next": "eve_2", "effects": [["put", "flags.page", "home"], ["stress", -2]]},
+			{"text": "Bỏ qua trang đầu, viết từ trang hai", "next": "eve_3", "effects": [["put", "flags.page", "blank"], ["stress", -2]]}
+		]}
+	},
+	"night": [
+		{"if": [["flags.box_pick", "==", "mug"]], "text": "Mưa tạnh lúc nào không biết. Chiếc cốc còn nửa nước.\n\n“Ít nhất chiếc cốc này biết mình là ai.”"},
+		{"if": [["flags.box_pick", "==", "photo"]], "text": "Đứa trẻ trong ảnh nheo mắt nhìn sang.\n\n“Ít nhất cũng có người ở đây biết mình là ai.”"},
+		{"text": "An viết tên mình ở trang đầu quyển sổ. Chữ hơi nghiêng.\n\n“Ít nhất cái này biết mình là ai.”"}
+	],
+	"journal": [
+		{"if": [["flags.box_pick", "==", "mug"]], "text": "Mở thùng thứ nhất. Chiếc cốc vẫn sứt đúng chỗ cũ."},
+		{"if": [["flags.box_pick", "==", "photo"]], "text": "Mở thùng thứ nhất. Hồi bảy tuổi mình hay nheo mắt."},
+		{"text": "Mở thùng thứ nhất. Có quyển sổ này."}
+	]
+}

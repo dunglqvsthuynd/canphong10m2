@@ -1,0 +1,9 @@
+{"nodes": {
+	"start": {"speaker": "An", "pose": "phone", "text": "Tin nhắn vẫn ở đó. Mẹ không nhắn thêm gì.", "choices": [
+		{"text": "“Vui lắm mẹ.”", "next": "sent", "effects": [["close", 1], ["put", "flags.mom_first", "happy"], ["reply", "mom", "Vui lắm mẹ."]]},
+		{"text": "“Con hơi mệt.”", "next": "tired", "effects": [["open", 2], ["put", "flags.mom_first", "tired"], ["reply", "mom", "Con hơi mệt."], ["msg", "mom", "Ăn gì chưa con?"], ["stress", -3]]},
+		{"text": "Để thêm chút nữa"}
+	]},
+	"sent": {"pose": "phone", "text": "Gửi rồi. Mẹ thả một trái tim."},
+	"tired": {"speaker": "Mẹ", "pose": "phone", "text": "“Ăn gì chưa con?”\nAn nhìn sang phía bếp."}
+}}

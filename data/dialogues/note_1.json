@@ -1,0 +1,14 @@
+{
+	"title": "Tờ thứ nhất",
+	"nodes": {
+		"start": {"pose": "door", "text": "Dưới khe cửa có một mẩu giấy gấp tư. Không đề tên ai. An mở ra ngay tại chỗ, chưa kịp ngồi xuống.", "next": "read"},
+		"read": {"pose": "door", "speaker": "Mẩu giấy", "text": "“Đèn chớp hai lần là nó chào đấy, đừng sửa. Khi nào chớp ba lần thì gõ vào tường.\nTờ sau ở trong bếp. Nhưng phải nấu được một bữa không cháy đã.\nT.”", "choices": [
+			{"text": "Mở cửa nhìn ra hành lang", "next": "look", "effects": [["open", 1], ["put", "flags.note", 1]]},
+			{"text": "Gấp lại, cất vào túi áo", "next": "keep", "effects": [["put", "flags.note", 1]]},
+			{"text": "Vo tròn, ném vào góc", "next": "toss", "effects": [["put", "flags.note", 1]]}
+		]},
+		"look": {"pose": "door", "text": "Không có ai. Chỉ có tấm rèm cửa nhà bên còn đung đưa, mà hành lang thì không có gió."},
+		"keep": {"text": "T. là ai thì chưa biết. Nhưng người này biết đèn phòng An chớp mấy lần."},
+		"toss": {"text": "Tờ giấy nảy một cái rồi lăn ra giữa phòng. Năm phút sau An nhặt lên, vuốt cho phẳng."}
+	}
+}

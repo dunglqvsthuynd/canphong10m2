@@ -1,0 +1,64 @@
+{
+	"title": "Không cần nói cho hay",
+	"weekday": "Thứ bảy, làm bù",
+	"weather": "clear",
+	"weather_text": "trời quang",
+	"effects": [["stress", 4]],
+	"nodes": {
+		"start": {"text": "Trưa thứ bảy, công ty chỉ còn nửa số đèn.", "next": [{"if": [["flags.lunch_plan", "==", "later"]], "to": "office"}, {"to": "lunch"}]},
+		"lunch": {"bg": "lunch", "tone": "vui", "text": "Quán chật, bàn inox, quạt quay cọt kẹt. Chị Linh lau đũa cho cả hai rồi mới ngồi. An đã chuẩn bị ba câu để nói, giờ không nhớ câu nào.", "variants": [{"if": [["flags.lunch_ready", "==", true], ["flags.lunch_plan", "==", "share"]], "text": "Quán chật, quạt quay cọt kẹt. An mở hộp cơm, đẩy một nửa sang. Chị Linh ăn thử, gật gù, rồi gắp thêm mà không xin phép. Ba câu An chuẩn bị sẵn để nói tự nhiên không cần nữa."}, {"if": [["flags.lunch_ready", "==", true]], "text": "Quán chật, quạt quay cọt kẹt. An mở hộp cơm của mình, chị Linh gọi bún chả. Chị xin một miếng trứng, trả lại một miếng chả. An đã chuẩn bị ba câu để nói, giờ không nhớ câu nào."}, {"if": [["flags.lunch_plan", "!=", "together"]], "text": "Quán chật, quạt quay cọt kẹt. Hộp cơm cuối cùng không kịp làm, An gọi bún chả giống chị Linh. Chị chẳng nhắc gì chuyện đó, chỉ bảo canh thì đừng."}], "next": "talk"},
+		"office": {"bg": "office", "text": "An ngủ được hai mươi phút trên bàn, dậy đi lấy nước. Chị Linh cũng đang đứng đó, chờ cái máy lọc chảy từng giọt. “Ngủ được không?” chị hỏi. Máy còn chảy lâu.", "next": "talk_o"},
+		"talk": {"bg": "lunch", "tone": "vui", "speaker": "Chị Linh", "text": "“Em ở gần đây không? Phòng ốc sao?”", "choices": [
+			{"text": "Kể chuyện cái đèn phải chớp mới sáng", "next": "room", "effects": [["open", 1], ["put", "flags.linh_talk", "room"]]},
+			{"text": "Hỏi chị sao biết canh ở đây dở", "next": "food", "effects": [["open", 1], ["put", "flags.linh_talk", "food"]]},
+			{"text": "“Em hơi ít nói lúc mới quen. Chị đừng ngại.”", "next": "quiet", "effects": [["open", 2], ["put", "flags.linh_talk", "quiet"], ["add", "flags.honest", 1]]},
+			{"if": [["cat.where", "!=", ""], ["cat.where", "!=", "helper"]], "why": "vì có Mướp", "text": "Khoe tấm ảnh hơi mờ của Mướp", "next": "cat", "effects": [["open", 1], ["put", "flags.linh_talk", "cat"], ["add", "flags.linh_open", 1]]},
+			{"if": [["plant.owned", "==", true]], "why": "vì có Gai", "text": "Kể về một cái cây tên là Gai", "next": "plant", "effects": [["open", 1], ["put", "flags.linh_talk", "plant"], ["add", "flags.linh_open", 1]]},
+			{"text": "Cười, rồi hỏi ngược lại: “Còn phòng chị?”", "next": "listen", "effects": [["put", "flags.linh_talk", "listen"]]}
+		]},
+		"talk_o": {"bg": "office", "speaker": "Chị Linh", "text": "“Em ở gần đây không? Phòng ốc sao?”", "choices": [
+			{"text": "Kể chuyện cái đèn phải chớp mới sáng", "next": "room_o", "effects": [["open", 1], ["put", "flags.linh_talk", "room"]]},
+			{"text": "“Em hơi ít nói lúc mới quen. Chị đừng ngại.”", "next": "quiet_o", "effects": [["open", 2], ["put", "flags.linh_talk", "quiet"], ["add", "flags.honest", 1]]},
+			{"if": [["habits.rest", ">=", 3]], "why": "vì biết nghỉ", "text": "“Em nằm cái là ngủ được. Tài lẻ duy nhất.”", "next": "nap_o", "effects": [["open", 1], ["put", "flags.linh_talk", "nap"], ["add", "flags.linh_open", 1]]},
+			{"text": "Cười, rồi hỏi ngược lại: “Còn phòng chị?”", "next": "listen_o", "effects": [["put", "flags.linh_talk", "listen"]]}
+		]},
+		"room": {"mini": {"kind": "nod", "title": "Nghe chị Linh kể", "after": true}, "bg": "lunch", "tone": "vui", "speaker": "Chị Linh", "text": "“Đèn nhà chị phải vỗ vô tường. Có lần sếp tới chơi, chị vỗ, sếp tưởng chị giận.”\nAn cười trước khi kịp nghĩ xem có nên cười không.", "next": "end"},
+		"food": {"mini": {"kind": "nod", "title": "Nghe chị Linh kể", "after": true}, "bg": "lunch", "tone": "vui", "speaker": "Chị Linh", "text": "“Tuần đầu đi làm chị húp hết, khen ngon. Từ đó cô chủ lần nào cũng cho chị thêm một tô.” Đúng lúc đó cô chủ mang ra hai tô canh.", "next": "end"},
+		"quiet": {"mini": {"kind": "nod", "title": "Nghe chị Linh kể", "after": true}, "bg": "lunch", "tone": "vui", "speaker": "Chị Linh", "text": "“Vậy hả. Còn chị thì nói nhiều lúc run. Hồi phỏng vấn chị kể luôn chuyện con chó nhà chị.” Rồi cả hai ăn, không ai phải lấp chỗ trống.", "next": "end"},
+		"cat": {"bg": "lunch", "tone": "vui", "speaker": "Chị Linh", "text": "“Đâu? Cái này hả? Chị tưởng cái chổi.”\nAn phóng to, chỉ vào chỗ có thể là tai. Họ cúi xuống một màn hình bé xíu, tranh luận xem đâu là đầu.", "next": "end"},
+		"plant": {"mini": {"kind": "nod", "title": "Nghe chị Linh kể", "after": true}, "bg": "lunch", "tone": "vui", "speaker": "Chị Linh", "text": "“Gai? Tên hợp ghê. Hồi mới đi làm chị nuôi cây kim tiền, tưới bằng cà phê thừa. Nó đi trong một tuần.” Chị nói với vẻ thành kính thật sự.", "next": "end"},
+		"room_o": {"mini": {"kind": "nod", "title": "Nghe chị Linh kể", "after": true}, "bg": "office", "speaker": "Chị Linh", "text": "“Đèn nhà chị phải vỗ vô tường. Có lần sếp tới chơi, chị vỗ, sếp tưởng chị giận.”\nCốc nước đầy lúc nào không ai để ý, tràn ra tay.", "next": "end_o"},
+		"quiet_o": {"bg": "office", "speaker": "Chị Linh", "text": "“Vậy đứng chờ nước chung là hợp nhất rồi, khỏi phải nói.”\nHọ đứng chờ nước. Đúng là hợp thật.", "next": "end_o"},
+		"nap_o": {"mini": {"kind": "nod", "title": "Nghe chị Linh kể", "after": true}, "bg": "office", "speaker": "Chị Linh", "text": "“Tài lớn đó. Hồi mới vào chị ngủ gục trong phòng họp, tỉnh dậy thấy cả phòng đang đợi chị trả lời. Chị nói ‘em đồng ý’.”", "next": "end_o"},
+		"end": {"pose": "phone", "speaker": "Chị Linh", "text": "Tối, có tin nhắn:\n“Hôm nào ăn tiếp nhé.”", "effects": [["msg", "linh", "Hôm nào ăn tiếp nhé."], ["stress", -5], ["add", "flags.linh_bond", 1], ["mem", "linh", "Bữa trưa đầu tiên với chị Linh. Canh dở thật."]], "next": "eve"},
+		"end_o": {"text": "Lúc tan làm, chị Linh đi ngang gõ nhẹ lên bàn An hai cái. “Về nha.” Bình thường ai cũng nói câu đó. Hôm nay nó nghe như nói với mình.", "effects": [["stress", -5], ["add", "flags.linh_bond", 1], ["mem", "linh", "Chờ nước cùng chị Linh ở cái máy lọc chảy từng giọt."]], "next": "eve_o"},
+		"listen": {"mini": {"kind": "nod", "title": "Nghe chị Linh kể", "after": true}, "bg": "lunch", "speaker": "Chị Linh", "text": "“Phòng chị hả? Kể tới tối.”\nVà chị kể gần hết giờ trưa thật. An nghe, gật, thỉnh thoảng cười. Làm người nghe cũng là một chỗ ngồi.", "next": "end", "tone": "vui"},
+		"listen_o": {"mini": {"kind": "nod", "title": "Nghe chị Linh kể", "after": true}, "bg": "office", "speaker": "Chị Linh", "text": "“Phòng chị hả? Kể tới tối.”\nVà chị kể gần hết giờ trưa thật. An nghe, gật, thỉnh thoảng cười. Làm người nghe cũng là một chỗ ngồi.", "next": "end_o"},
+		"eve_1": {"text": "“Ghi vô sổ rồi đó.” An thấy hơi run, kiểu run của người vừa hứa một chuyện mình muốn làm."},
+		"eve_2": {"text": "“Hai người là đông rồi.” An cất máy, vẫn còn cười."},
+		"eve_3": {"text": "Một cái tim là đủ một câu. Chị cũng thả lại một cái."},
+		"eve": {"pose": "phone", "text": "An đọc lại tin nhắn. Trả lời sao cũng được.", "choices": [
+			{"text": "“Tuần sau em rủ chị.”", "next": "eve_1", "effects": [["open", 1]]},
+			{"text": "“Dạ, mà đừng đông quá nha chị.”", "next": "eve_2", "effects": [["add", "flags.honest", 1], ["open", 1]]},
+			{"text": "Thả một cái tim", "next": "eve_3", "effects": [["stress", -2]]}
+		]},
+		"eve_o_1": {"text": "Bảy tầng, không ai nói gì tới tầng ba. Rồi chị kể chuyện cái máy lọc nước."},
+		"eve_o_2": {"text": "Ba chữ, đúng lúc, không cần soạn trước."},
+		"eve_o_3": {"text": "Thang máy chỉ có mình An. An tựa vào vách, để mặt mình nghỉ."},
+		"eve_o": {"bg": "office", "text": "Chị đã ra tới cửa thang máy.", "choices": [
+			{"text": "Chạy theo: “Chị ơi, xuống chung.”", "next": "eve_o_1", "effects": [["open", 1]]},
+			{"text": "“Dạ chị về.”", "next": "eve_o_2", "effects": [["stress", -2]]},
+			{"text": "Đợi chuyến sau, đi một mình", "next": "eve_o_3", "effects": [["stress", -3]]}
+		]}
+	},
+	"night": [
+		{"text": "An thử nhớ xem hôm nay mình có nói gì ngớ ngẩn không. Có một câu. Chị Linh có tới hai.\n\nVậy là hòa."}
+	],
+	"journal": [
+		{"if": [["flags.linh_talk", "==", "quiet"]], "text": "Nói với chị Linh là mình ít nói. Hóa ra nói được câu đó thì hết ngại."},
+		{"if": [["flags.linh_talk", "==", "cat"]], "text": "Chị Linh tưởng Mướp là cái chổi."},
+		{"if": [["flags.linh_talk", "==", "plant"]], "text": "Chị Linh từng tưới cây bằng cà phê."},
+		{"text": "Đèn nhà chị Linh phải vỗ vô tường mới sáng.", "if": [["flags.linh_talk", "==", "room"]]},
+		{"text": "Không cần nói cho hay."}
+	]
+}

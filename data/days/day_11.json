@@ -1,0 +1,42 @@
+{
+	"title": "Mỗi thứ cần một chỗ",
+	"weekday": "Thứ năm",
+	"weather": "clear",
+	"weather_text": "trời quang",
+	"effects": [["stress", 7]],
+	"nodes": {
+		"start": {"text": "An với tay lấy cục sạc, khuỷu tay quệt vào chồng đồ trên bàn. Hộp bút rơi xuống, lăn ra năm hướng. Không có gì vỡ, chỉ là nhiều thứ quá để trên một mặt bàn.", "variants": [{"if": [["cat.where", "==", "room"]], "text": "Cạch. Hộp bút rơi khỏi bàn. Cạnh đó Mướp đang ôm một sợi dây giấy bằng cả hai chân trước, đứng hình khi thấy An. Không có gì vỡ. Dây giấy thòng xuống mép bàn thì ai mà chẳng kéo."}], "next": "how"},
+		"how": {"mini": {"kind": "catch", "title": "Bút lăn khắp phòng", "look": "pen", "line": "catch_pen", "guide": "Chạm vào từng cây bút trước khi nó lăn mất."}, "pose": "tidy", "text": "An ngồi xổm nhặt từng cây bút. Phòng mười mét vuông, cái gì cũng ở cạnh cái gì.", "choices": [
+			{"text": "Đóng thêm một kệ nhỏ, cất đồ lên cao", "next": "high", "effects": [["put", "flags.layout", "high"], ["mem", "layout", "Cái kệ nhỏ An tự đóng, chỉ hơi nghiêng."]]},
+			{"text": "Lấy hộp giấy làm một góc chơi", "next": "box", "effects": [["put", "flags.layout", "box"], ["mem", "layout", "Một hộp giấy được giữ lại, không ai nỡ vứt."]]},
+			{"text": "Dọn một ngăn tủ vừa đủ dùng", "next": "drawer", "effects": [["put", "flags.layout", "drawer"], ["mem", "layout", "Một ngăn tủ chỉ để những thứ dùng mỗi ngày."]]},
+			{"if": [["habits.tidy", ">=", 3]], "why": "vì hay dọn dẹp", "text": "Xếp theo thứ tự tay hay với tới", "next": "order", "effects": [["put", "flags.layout", "drawer"], ["stress", -4], ["mem", "layout", "An xếp đồ theo thứ tự bàn tay hay với tới."]]},
+			{"text": "Nhặt bút lên thôi, đồ đạc cứ để vậy", "next": "leave_it", "effects": [["stress", -2]]}
+		]},
+		"high": {"text": "Mượn được cái khoan của chú trông trọ. Kệ lên tường, nghiêng chừng hai độ. An đặt thử cây bút lên: lăn, nhưng lăn chậm.", "next": "light"},
+		"box": {"text": "Một cái hộp, hai lỗ khoét, thế là xong.", "variants": [{"if": [["cat.where", "==", "room"]], "text": "Mướp đi vòng quanh cái hộp ba lần rồi chui vào, thò đúng cái đuôi ra ngoài. Từ đó hộp bút không còn hấp dẫn nữa."}, {"text": "Hộp để ở góc, An ném giấy vo viên vào đó từ trên nệm. Trúng bốn trên mười. Cái này cũng tính là một góc chơi."}], "next": "light"},
+		"drawer": {"text": "Cái tủ con lấy từ phòng trống tầng dưới, chú trông trọ cho. Một ngăn cho bút, sạc, kéo. Đóng ngăn lại nghe một tiếng rất gọn.", "next": "light"},
+		"order": {"text": "Chìa khóa gần cửa. Sạc gần nệm. Bút gần sổ. Mất hai mươi phút, và chắc sẽ tiết kiệm được mỗi ngày mười giây. An thấy vụ này lời.", "next": "light"},
+		"light": {"text": "Xong thì mặt bàn trống ra một khoảng. An chưa để gì vào đó.", "variants": [{"if": [["plant.owned", "==", true], ["plant.pos", "==", "table"]], "text": "Mặt bàn trống ra, Gai đứng giữa có vẻ rộng rãi hẳn. Bậu cửa sổ sáng hơn một chút, nếu thích thì đổi chỗ cho nó, còn ở đây cũng vẫn đủ sáng."}, {"if": [["plant.owned", "==", true]], "text": "Mặt bàn trống ra một khoảng. Gai trên bậu cửa vẫn nguyên vị trí, không dính líu gì tới vụ này."}], "next": "eve"},
+		"leave_it": {"text": "Năm cây bút về lại hộp. Chồng đồ trên bàn vẫn là chồng đồ. An biết thứ gì nằm ở lớp nào, vậy cũng là một kiểu ngăn nắp.", "next": "eve"},
+		"eve_1": {"text": "“Tưởng mày mất số tao.” Rồi nó gửi liền ba tấm ảnh con chó nhà nó, không giải thích gì thêm."},
+		"eve_2": {"text": "Tấm thiệp đứng cạnh hộp bút. Lời nhắn đó không có hạn."},
+		"eve_3": {"text": "An dán lại băng keo. Dán kỹ hơn lần trước."},
+		"eve": {"text": "Dưới đáy thùng giấy có một tấm thiệp của đứa bạn cũ: “Dọn xong nhớ nhắn tao.”", "choices": [
+			{"text": "Nhắn: “Dọn xong rồi nè. Gần xong.”", "next": "eve_1", "effects": [["open", 1], ["put", "flags.friend", "sent"], ["stress", -3]]},
+			{"text": "Dựng tấm thiệp lên, chưa nhắn vội", "next": "eve_2", "effects": [["put", "flags.friend", "kept"], ["stress", -2]]},
+			{"text": "Bỏ lại xuống đáy thùng, đậy nắp", "next": "eve_3", "effects": [["close", 1], ["put", "flags.friend", "buried"]]}
+		]}
+	},
+	"night": [
+		{"if": [["cat.where", "==", "room"]], "text": "Mướp một góc, An một góc, chồng đồ một góc.\n\n“Phòng nhỏ thì phải nhường nhau một chút.”"},
+		{"text": "Đi từ nệm ra nhà tắm trong bóng tối, An không đụng trúng thứ gì.\n\n“Phòng nhỏ thì phải nhường nhau một chút.” Kể cả với đồ đạc."}
+	],
+	"journal": [
+		{"if": [["flags.layout", "==", ""]], "text": "Nhặt năm cây bút. Còn lại để nguyên."},
+		{"if": [["flags.layout", "==", "high"]], "text": "Tự đóng được một cái kệ. Nghiêng hai độ."},
+		{"if": [["flags.layout", "==", "box"], ["cat.where", "==", "room"]], "text": "Hộp giấy: một cái. Mèo trong hộp: một con."},
+		{"if": [["flags.layout", "==", "box"]], "text": "Ném trúng bốn trên mười."},
+		{"text": "Mỗi thứ đã có một chỗ."}
+	]
+}

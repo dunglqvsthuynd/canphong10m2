@@ -1,0 +1,40 @@
+{
+	"title": "Một lời rủ ăn trưa",
+	"weekday": "Thứ sáu",
+	"weather": "clear",
+	"weather_text": "trời quang",
+	"effects": [["stress", 5], ["msg", "linh", "Mai đi làm bù, ăn trưa chung không? Quán gần công ty thôi."]],
+	"nodes": {
+		"start": {"text": "Cả phòng than vì mai thứ bảy phải đi làm bù. An không than, nhưng lúc xếp túi thì xếp hơi mạnh tay. Đến đầu ngõ, điện thoại rung.", "next": "ask"},
+		"ask": {"speaker": "Chị Linh", "pose": "phone", "text": "“Mai đi làm bù, ăn trưa chung không? Quán gần công ty thôi.”", "choices": [
+			{"text": "“Dạ được, mai em đi cùng chị.”", "next": "yes", "effects": [["open", 2], ["put", "flags.lunch_plan", "together"], ["reply", "linh", "Dạ được, mai em đi cùng chị."], ["msg", "linh", "Chốt. Quán đó bún chả ngon, canh thì thôi."]]},
+			{"text": "“Em mang cơm, nhưng ngồi chung được không chị?”", "next": "bring", "effects": [["open", 2], ["put", "flags.lunch_plan", "bring"], ["reply", "linh", "Em mang cơm, nhưng ngồi chung được không chị?"], ["msg", "linh", "Được chứ, quán đó cho mang đồ vô. Chị ăn ké một miếng."]]},
+			{"text": "“Mai em muốn nghỉ một chút. Hôm khác nhé chị.”", "next": "no", "effects": [["add", "flags.honest", 1], ["put", "flags.lunch_plan", "later"], ["reply", "linh", "Mai em muốn nghỉ một chút. Hôm khác nhé chị."], ["msg", "linh", "Ok em, trưa ngủ được là quý lắm. Hôm khác nha."]]},
+			{"if": [["habits.cook", ">=", 4]], "why": "vì hay nấu ăn", "text": "“Để em nấu dư một phần, chị ăn thử không?”", "next": "share", "effects": [["open", 2], ["put", "flags.lunch_plan", "share"], ["add", "flags.linh_open", 1], ["reply", "linh", "Để em nấu dư một phần, chị ăn thử không?"], ["msg", "linh", "Trời, có người nấu cho ăn. Chị mang trái cây."]]},
+			{"text": "Đọc rồi, không trả lời", "next": "ghost", "effects": [["close", 2], ["put", "flags.lunch_plan", "later"], ["put", "flags.ghosted", true]]}
+		]},
+		"yes": {"speaker": "Chị Linh", "pose": "phone", "text": "“Chốt. Quán đó bún chả ngon, canh thì thôi.”", "next": "after"},
+		"bring": {"speaker": "Chị Linh", "pose": "phone", "text": "“Được chứ, quán đó cho mang đồ vô. Chị ăn ké một miếng.”\n\n(Tối nay có thể chuẩn bị hộp cơm ở góc bếp. Không làm cũng không sao.)", "next": "after"},
+		"no": {"speaker": "Chị Linh", "pose": "phone", "text": "“Ok em, trưa ngủ được là quý lắm. Hôm khác nha.”\nAn đọc lại hai lần để tìm xem chị có giận không. Không có.", "next": "after"},
+		"share": {"speaker": "Chị Linh", "pose": "phone", "text": "“Trời, có người nấu cho ăn. Chị mang trái cây.”\nAn mở tủ, đếm trứng.\n\n(Tối nay có thể chuẩn bị hộp cơm ở góc bếp. Không làm cũng không sao.)", "next": "after"},
+		"after": {"text": "Tin nhắn dài chưa tới hai dòng, vậy mà An đi bộ từ đầu ngõ về phòng lúc nào không hay.", "next": "eve"},
+		"ghost": {"pose": "phone", "text": "Bên dưới tin nhắn hiện chữ “đã xem”. Mười phút sau An cầm máy lên lại. Không có gì mới. Người đang nợ câu trả lời là An.", "next": "eve"},
+		"eve_1": {"text": "Điện thoại im. An cũng im theo, theo kiểu dễ chịu."},
+		"eve_2": {"mini": {"kind": "tune", "title": "Dò một bài hát"}, "text": "Nhỏ tới mức chỉ nghe được khi đứng yên. Nên An đứng yên."},
+		"eve_3": {"text": "Việc thứ ba là “ăn trưa”. An gạch chân nó."},
+		"eve": {"text": "Còn nguyên một buổi tối trước khi đi làm bù. An muốn giữ lại một thứ cho riêng mình.", "choices": [
+			{"text": "Tắt chuông tới sáng", "next": "eve_1", "effects": [["put", "flags.small", "quiet"], ["stress", -4]]},
+			{"text": "Mở một bài hát, loa thật nhỏ", "next": "eve_2", "effects": [["put", "flags.small", "song"], ["stress", -4]]},
+			{"text": "Viết ra ba việc của ngày mai", "next": "eve_3", "effects": [["put", "flags.small", "list"], ["stress", -4]]}
+		]}
+	},
+	"night": [
+		{"text": "An đặt báo thức sớm hơn năm phút, rồi chỉnh lại như cũ.\n\n“Một lời rủ nhỏ thôi. Mình không cần biến nó thành bài kiểm tra.”"}
+	],
+	"journal": [
+		{"if": [["flags.ghosted", "==", true]], "text": "Có một tin nhắn mình đọc rồi mà chưa trả lời."},
+		{"if": [["flags.lunch_plan", "==", "later"]], "text": "Từ chối một bữa trưa, và không có gì xảy ra cả."},
+		{"if": [["flags.lunch_ready", "==", true]], "text": "Hộp cơm để sẵn trong tủ. Mai chỉ việc cầm đi."},
+		{"text": "Mai ăn trưa với chị Linh."}
+	]
+}

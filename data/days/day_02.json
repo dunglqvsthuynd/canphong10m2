@@ -1,0 +1,40 @@
+{
+	"title": "Một chỗ trên bậu cửa",
+	"weekday": "Thứ ba",
+	"weather": "clear",
+	"weather_text": "trời quang, hơi có gió",
+	"effects": [["stress", 8]],
+	"nodes": {
+		"start": {"bg": "alley", "text": "Đầu ngõ có một bà cụ bán cây, ngồi trên chiếc ghế nhựa thấp. Hôm qua An cũng đi ngang chỗ này mà không để ý. Các chậu xếp thành hai hàng, chậu nhỏ nhất nằm ngoài cùng.", "next": "offer"},
+		"offer": {"bg": "alley", "speaker": "Bà bán cây", "text": "“Cái này dễ sống. Đừng thương nó quá là được.”\nBà chỉ một cây xương rồng bé bằng nắm tay.", "choices": [
+			{"text": "Mua chậu nhỏ nhất", "price": 30, "next": "place", "effects": [["open", 1], ["buy_plant"]]},
+			{"text": "Hỏi cách chăm, hẹn hôm khác", "next": "ask", "effects": [["open", 1], ["put", "flags.granny_asked", true]]},
+			{"text": "Chào bà rồi về", "next": "leave"}
+		]},
+		"ask": {"bg": "alley", "speaker": "Bà bán cây", "text": "“Chọc tay xuống đất. Khô thì tưới, còn ẩm thì thôi. Có vậy.”\nBà phe phẩy cái quạt. “Bà ngồi đây suốt, lúc nào ghé cũng được.”", "next": "home_empty"},
+		"leave": {"bg": "alley", "speaker": "Bà bán cây", "text": "“Ừ, về nghỉ đi con. Mặt mũi thế kia.”", "next": "home_empty"},
+		"home_empty": {"text": "Trong phòng, bậu cửa sổ vẫn trống. Ánh đèn nhà đối diện hắt vào một vệt dài, vừa đúng bằng một cái chậu nhỏ.", "next": "sill"},
+		"place": {"text": "An về phòng, hai tay cầm cái chậu như cầm bát canh đầy. Có hai chỗ đủ sáng.", "choices": [
+			{"text": "Đặt lên bậu cửa sổ", "next": "hello", "effects": [["put", "plant.pos", "sill"]]},
+			{"text": "Đặt ở góc bàn phía cửa sổ", "next": "hello", "effects": [["put", "plant.pos", "table"]]}
+		]},
+		"hello": {"speaker": "An", "text": "“…Gai. Gọi là Gai nhé.”\nRồi rất khẽ: “Chào mày.”", "next": "care", "effects": [["mem", "plant", "Buổi tối thứ hai, có thêm một lời chào: “Chào mày.”"]]},
+		"care": {"text": "Lần đầu tiên An nói thành tiếng trong phòng này.\n\n(Chạm vào Gai để xem đất. Đất khô mới cần tưới, không phải ngày nào cũng tưới.)"},
+		"sill_1": {"pose": "sit", "text": "An ngồi dựa tường. Vệt sáng leo lên đầu gối, rồi dịch đi. Không cần đặt gì vào đó cả."},
+		"sill_2": {"text": "Chùm chìa khóa nằm giữa vệt sáng, trông quan trọng hơn bình thường."},
+		"sill_3": {"text": "Vệt sáng biến mất. Phòng đều màu trở lại."},
+		"sill": {"text": "An chưa bật đèn, đứng nhìn vệt sáng đó một lúc.", "choices": [
+			{"text": "Để trống như vậy, ngồi xuống cạnh nó", "next": "sill_1", "effects": [["stress", -3]]},
+			{"text": "Đặt chùm chìa khóa lên cho có", "next": "sill_2", "effects": [["stress", -1]]},
+			{"text": "Kéo rèm lại, khỏi ai nhìn vào", "next": "sill_3", "effects": [["close", 1]]}
+		]}
+	},
+	"night": [
+		{"if": [["plant.owned", "==", true]], "text": "Tắt đèn rồi vẫn thấy được cái bóng nhỏ của Gai.\n\nAn quay sang phía đó mà ngủ."},
+		{"text": "Tắt đèn, bậu cửa sổ sáng hơn phần còn lại của phòng một chút.\n\nTrống cũng được. Chưa cần nghĩ ra ngay."}
+	],
+	"journal": [
+		{"if": [["plant.owned", "==", true]], "text": "Hôm nay có thêm một lời chào."},
+		{"text": "Mình vẫn chưa biết muốn đặt gì ở cửa sổ."}
+	]
+}

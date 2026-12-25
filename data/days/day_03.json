@@ -1,0 +1,33 @@
+{
+	"title": "Bữa ăn không đứng cạnh bếp",
+	"weekday": "Thứ tư",
+	"weather": "cloudy",
+	"weather_text": "nhiều mây",
+	"effects": [["stress", 9]],
+	"nodes": {
+		"start": {"pose": "cook", "text": "Hôm nay họp hai tiếng. An ghi kín một trang giấy, đọc lại thì không hiểu mình đã ghi gì. Về đến phòng, tay tự với lấy gói mì như hôm trước, như hôm trước nữa.", "next": "fridge"},
+		"fridge": {"pose": "cook", "text": "Cạnh gói mì còn hai quả trứng, ít cơm nguội và một nắm rau cải mua hôm chủ nhật. Rau hơi héo ở đầu lá nhưng vẫn ăn được. An chưa bật bếp vội.", "choices": [
+			{"text": "“Tối nay nấu cái gì đó tử tế.”", "next": "ready", "effects": [["put", "flags.day3", "cook"]]},
+			{"text": "“Đói lúc nào thì tính.”", "next": "later", "effects": [["put", "flags.day3", "later"]]}
+		]},
+		"ready": {"text": "Tử tế ở đây nghĩa là có bát, có đũa, và ngồi xuống. An lấy cái bát to nhất ra. Thật ra phòng chỉ có hai cái bát.\n\n(Bếp có thêm món mới.)", "next": "eve"},
+		"later": {"text": "An để mọi thứ lại chỗ cũ. Rau cải thì nhúng nước cho tươi, tiện tay thôi.\n\n(Bếp có thêm món mới, nấu hay không tùy bạn.)", "next": "eve"},
+		"eve_1": {"text": "Chị xúc đúng một muỗng rồi trả lại. Chừng mười phút sau trước cửa có một trái ớt, không kèm lời nhắn."},
+		"eve_2": {"text": "“Ừ, từ từ.” Chị đứng chờ, không nhìn vào trong phòng. An tìm mất một lúc mới ra hũ muối."},
+		"eve_3": {"text": "“Vậy thôi, chị hỏi nhà khác.” An đóng cửa, nhìn hũ muối. Hũ muối không nói gì."},
+		"eve": {"text": "Có tiếng gõ cửa. Chị nhà bên cầm cái chén nhỏ: “Em có dư miếng muối không?”", "choices": [
+			{"text": "Đưa cả hũ: “Chị cứ lấy đi ạ.”", "next": "eve_1", "effects": [["open", 1]]},
+			{"text": "Nói thật: “Em đang mệt, chị chờ em chút.”", "next": "eve_2", "effects": [["open", 1], ["add", "flags.honest", 1], ["stress", -2]]},
+			{"text": "“Em hết rồi ạ.” Hũ muối còn đầy.", "next": "eve_3", "effects": [["close", 1]]}
+		]}
+	},
+	"night": [
+		{"if": [["done", "has", "cook"], ["plant.owned", "==", true]], "text": "Lúc ăn, An đẩy Gai ra xa cho khỏi hơi nóng, rồi vừa ăn vừa nhìn nó.\n\n“Hóa ra ngồi xuống ăn cũng khác.”"},
+		{"if": [["done", "has", "cook"]], "text": "Bát úp trên giá, còn nhỏ nước từng giọt.\n\n“Hóa ra ngồi xuống ăn cũng khác.”"},
+		{"text": "Hai quả trứng vẫn nằm trong tủ. Chúng không vội.\n\nMai cũng còn kịp."}
+	],
+	"journal": [
+		{"if": [["done", "has", "cook"]], "text": "Hóa ra ngồi xuống ăn cũng khác."},
+		{"text": "Họp hai tiếng. Còn hai quả trứng."}
+	]
+}

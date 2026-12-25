@@ -1,0 +1,113 @@
+{
+	"title": "Ngăn cuối",
+	"nodes": {
+		"start": {
+			"bg": "stairs",
+			"text": "Trong ngăn cuối chỉ có một cây bút bi, và một tờ giấy đã sờn ở nếp gấp. Chín người viết chung một tờ.",
+			"next": "read"
+		},
+		"read": {
+			"bg": "stairs",
+			"speaker": "Tờ giấy viết chung",
+			"text": "“Người đầu tiên tên bắt đầu bằng chữ T., viết giấy lại cho người tới sau. Người thứ hai ký theo cho vui. Rồi thành lệ.\nĐừng đi tìm T. nữa. Tới lượt rồi.”",
+			"choices": [
+				{
+					"text": "Ký một chữ T.",
+					"next": "t",
+					"effects": [
+						[
+							"open",
+							1
+						],
+						[
+							"stress",
+							-8
+						],
+						[
+							"put",
+							"flags.rid",
+							6
+						],
+						[
+							"put",
+							"flags.sign",
+							"T"
+						],
+						[
+							"mem",
+							"t_pen",
+							"Tờ giấy viết chung của mười người, chữ cuối cùng còn mới."
+						]
+					]
+				},
+				{
+					"text": "Ký tên thật: An",
+					"next": "an",
+					"effects": [
+						[
+							"add",
+							"flags.honest",
+							1
+						],
+						[
+							"stress",
+							-8
+						],
+						[
+							"put",
+							"flags.rid",
+							6
+						],
+						[
+							"put",
+							"flags.sign",
+							"An"
+						],
+						[
+							"mem",
+							"t_pen",
+							"Tờ giấy có chín chữ T. và một chữ An."
+						]
+					]
+				},
+				{
+					"text": "Chừa chỗ trống, chưa ký",
+					"next": "blank",
+					"effects": [
+						[
+							"stress",
+							-6
+						],
+						[
+							"put",
+							"flags.rid",
+							6
+						],
+						[
+							"put",
+							"flags.sign",
+							"blank"
+						],
+						[
+							"mem",
+							"t_pen",
+							"Tờ giấy viết chung, còn chừa đúng một chỗ trống."
+						]
+					]
+				}
+			]
+		},
+		"t": {
+			"bg": "stairs",
+			"text": "Chữ T. thứ mười, cái móc hơi vội. Nhìn xa thì giống hệt chín chữ kia."
+		},
+		"an": {
+			"bg": "stairs",
+			"text": "Chín chữ T. và một chữ An. Người sau chắc phải mất thêm vài tối mới hiểu. An nghĩ tới đó thì thấy vui."
+		},
+		"blank": {
+			"bg": "stairs",
+			"text": "Cây bút còn nửa ống mực. Chỗ trống rộng đúng một chữ cái. An gấp tờ giấy lại theo nếp cũ, để mọi thứ nguyên như lúc mở ra."
+		}
+	}
+}

@@ -1,0 +1,50 @@
+{
+	"title": "Tấm ảnh xé",
+	"nodes": {
+		"start": {
+			"pose": "sit",
+			"text": "Mảnh cuối khớp vào. Vẫn là căn phòng này, thêm hai dòng bút đỏ: “Bật đủ chín cái, rồi đọc tường.” Góc dưới có chữ T.",
+			"choices": [
+				{
+					"text": "So chữ T. này với tờ dưới khe cửa",
+					"next": "hand",
+					"effects": [
+						[
+							"put",
+							"flags.rid",
+							2
+						],
+						[
+							"put",
+							"flags.t_hand",
+							true
+						]
+					]
+				},
+				{
+					"text": "Dán băng keo, kẹp vào sổ",
+					"next": "tape",
+					"effects": [
+						[
+							"put",
+							"flags.rid",
+							2
+						],
+						[
+							"stress",
+							-3
+						]
+					]
+				}
+			]
+		},
+		"hand": {
+			"pose": "sit",
+			"text": "Chữ T. trong ảnh có cái móc. Chữ T. ở tờ đầu thì không. An đặt hai tờ cạnh nhau, rồi đổi bên, nhìn lại lần nữa."
+		},
+		"tape": {
+			"pose": "sit",
+			"text": "Chín mảnh cộng băng keo thành ra dày. Quyển sổ không gập phẳng được nữa. Chữ T. nằm ngay mép, móc hơi khác mấy tờ kia thì phải."
+		}
+	}
+}

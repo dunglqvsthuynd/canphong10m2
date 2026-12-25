@@ -1,0 +1,14 @@
+{
+	"title": "Tờ thứ tư",
+	"nodes": {
+		"start": {"pose": "window", "text": "Ngồi lâu mới thấy trên kính có vệt ngón tay cũ. Nhìn thẳng thì không ra gì. An ghé lại, hà hơi vào.", "next": "read"},
+		"read": {"pose": "window", "speaker": "Trên mặt kính", "text": "“2 – 1 – 2”\n\nMấy con số hiện ra rồi mờ đi, nhanh hơn An kịp chắc.", "choices": [
+			{"text": "Hà hơi lần nữa cho chắc", "next": "again", "effects": [["put", "flags.note", 4]]},
+			{"text": "Viết tên mình xuống dưới", "next": "name", "effects": [["stress", -2], ["put", "flags.note", 4]]},
+			{"text": "Lau kính cho sạch", "next": "wipe", "effects": [["put", "flags.note", 4]]}
+		]},
+		"again": {"pose": "window", "text": "Hai, một, hai. Bên dưới còn một mũi tên nhỏ, chỉ vào bức tường cạnh nệm."},
+		"name": {"pose": "window", "text": "Chữ An, rồi cả hai cùng mờ đi. Có một mũi tên nhỏ chỉ vào bức tường cạnh nệm, An suýt bỏ sót."},
+		"wipe": {"pose": "window", "text": "Lau xong hà hơi thử, chữ vẫn hiện. Thêm một mũi tên nhỏ, chỉ vào bức tường cạnh nệm. T. viết bằng gì không biết."}
+	}
+}

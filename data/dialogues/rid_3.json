@@ -1,0 +1,46 @@
+{
+	"title": "Hộp cầu dao",
+	"nodes": {
+		"start": {
+			"bg": "stairs",
+			"text": "Hành lang sáng lên một lượt, sáng hơn mọi hôm. Sau lớp vôi mỏng trên tường hiện ra mấy dòng bút chì: ai vào phòng An trước, ai vào sau.",
+			"choices": [
+				{
+					"text": "Chép tay hết vào sổ",
+					"next": "copy",
+					"effects": [
+						[
+							"put",
+							"flags.rid",
+							3
+						],
+						[
+							"stress",
+							-3
+						]
+					]
+				},
+				{
+					"text": "Chụp lại bằng điện thoại",
+					"next": "photo",
+					"effects": [
+						[
+							"put",
+							"flags.rid",
+							3
+						]
+					]
+				}
+			]
+		},
+		"copy": {
+			"bg": "stairs",
+			"text": "Năm dòng, không có tên ai. Chỉ có Đèn, Nồi, Dép, Cây, Đàn, và Chị. Chép tới chữ Chị thì An quay lại nhìn cửa phòng bên."
+		},
+		"photo": {
+			"bg": "stairs",
+			"speaker": "Chú trông trọ",
+			"text": "“Ủa, nay điện sáng dữ.” Chú ló đầu ra, thấy An đang chụp bức tường. Chú nhìn bức tường, nhìn An, rồi rút đầu vô, không hỏi."
+		}
+	}
+}

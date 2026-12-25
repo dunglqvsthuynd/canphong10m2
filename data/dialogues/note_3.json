@@ -1,0 +1,15 @@
+{
+	"title": "Tờ thứ ba",
+	"nodes": {
+		"start": {"pose": "tidy", "text": "Cạnh chồng thùng có một viên gạch kêu lạch cạch. An cạy lên bằng cán muỗng. Bên dưới là một hộp bánh quy thiếc.", "next": "box"},
+		"box": {"pose": "tidy", "text": "Trong hộp có một chiếc chìa khóa buộc chỉ đỏ và một tấm ảnh. Ảnh chụp chính căn phòng này, trống trơn, trên bậu cửa sổ có một chậu cây bé bằng nắm tay.", "next": "read"},
+		"read": {"pose": "tidy", "speaker": "Sau tấm ảnh", "text": "“Khóa này mở được một thứ ở tầng trệt. Thứ gì thì chưa nói đâu.\nNgồi nhìn cửa sổ cho đủ lâu, nó sẽ viết cho.\nT.”", "choices": [
+			{"text": "Móc chìa khóa chung với chìa phòng", "next": "ring", "effects": [["put", "flags.t_key", "ring"], ["mem", "t_key", "Chiếc chìa khóa buộc chỉ đỏ, lấy từ dưới viên gạch bênh."], ["put", "flags.note", 3]]},
+			{"text": "Đặt chìa khóa lại vào hộp, đậy gạch", "next": "back", "effects": [["put", "flags.t_key", "box"], ["mem", "t_key", "Dưới viên gạch bênh có một chiếc chìa khóa buộc chỉ đỏ."], ["put", "flags.note", 3]]},
+			{"text": "Nhìn kỹ tấm ảnh", "next": "photo", "effects": [["put", "flags.t_key", "ring"], ["mem", "t_key", "Chiếc chìa khóa buộc chỉ đỏ, và tấm ảnh căn phòng lúc chưa có An."], ["put", "flags.note", 3]]}
+		]},
+		"ring": {"text": "Chùm chìa khóa nặng thêm một chút. Hai chiếc chạm nhau, kêu khẽ."},
+		"back": {"text": "Viên gạch vẫn kêu lạch cạch. Nhưng giờ An biết vì sao."},
+		"photo": {"text": "Trên tường trong ảnh có vệt ố hình cái quạt nan. An ngẩng lên. Nó vẫn ở đó, to hơn một chút."}
+	}
+}

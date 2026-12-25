@@ -1,0 +1,40 @@
+{
+	"title": "Một cái tên ở bàn bên",
+	"weekday": "Thứ sáu",
+	"weather": "clear",
+	"weather_text": "trời quang sau mưa",
+	"effects": [["stress", 8], ["put", "flags.linh_met", true], ["msg", "linh", "Chị Linh đây, ngồi bàn bên cạnh em. Thứ hai em chưa rõ phần nào thì hỏi chị nhé."]],
+	"nodes": {
+		"start": {"text": "Cả tuần An biết người ngồi bàn bên hay uống trà đá và gõ phím rất nhanh. Chưa biết tên. Lúc An đang tháo giày, điện thoại rung một cái.", "next": "msg"},
+		"msg": {"speaker": "Chị Linh", "pose": "phone", "text": "“Chị Linh đây, ngồi bàn bên cạnh em. Thứ hai em chưa rõ phần nào thì hỏi chị nhé.”", "choices": [
+			{"text": "“Dạ em cảm ơn chị.”", "next": "thanks", "effects": [["open", 1], ["put", "flags.linh_reply", "thanks"], ["reply", "linh", "Dạ em cảm ơn chị."], ["msg", "linh", "Ok em. Cuối tuần vui nha."]]},
+			{"text": "“Chị ơi, cột ‘đối soát’ là so với file nào ạ?”", "next": "ask", "effects": [["open", 2], ["put", "flags.linh_reply", "asked"], ["reply", "linh", "Chị ơi, cột “đối soát” là so với file nào ạ?"], ["msg", "linh", "So với file kho gửi sáng thứ hai. Hồi mới vào chị so nhầm file tháng trước, ngồi cả buổi."], ["stress", -4]]},
+			{"text": "Để sáng thứ hai trả lời", "next": "later", "effects": [["put", "flags.linh_reply", "later"]]},
+			{"text": "Xóa thông báo, coi như chưa thấy", "next": "gone", "effects": [["close", 1], ["put", "flags.linh_gone", true], ["put", "flags.linh_reply", "later"]]}
+		]},
+		"thanks": {"speaker": "Chị Linh", "pose": "phone", "text": "“Ok em. Cuối tuần vui nha.”\nMột tin nhắn không cần đọc lại ba lần. An cất điện thoại.", "next": "eve"},
+		"ask": {"speaker": "Chị Linh", "pose": "phone", "text": "“So với file kho gửi sáng thứ hai. Hồi mới vào chị so nhầm file tháng trước, ngồi cả buổi.”\nAn đã không dám hỏi câu này từ hôm thứ ba.", "next": "eve"},
+		"later": {"pose": "phone", "text": "Chị viết là thứ hai. Vậy thứ hai trả lời cũng đúng hẹn. An lưu số vào danh bạ: “Linh, bàn bên”.", "next": "eve"},
+		"after": {"text": "Trời sau mưa trong hẳn. Cửa sổ có thêm một dải màu mà An không biết gọi là cam hay hồng.", "variants": [{"if": [["plant.owned", "==", true], ["plant.moisture", "<", 30]], "text": "Trời sau mưa trong hẳn. An ngó sang Gai. Đất trong chậu đã bạc màu, tơi ra ở mép.\n\n(Đất khô rồi. Chạm vào Gai nếu muốn tưới.)"}, {"if": [["plant.owned", "==", true]], "text": "Trời sau mưa trong hẳn. An ngó sang Gai. Đất trong chậu vẫn sẫm màu, chưa cần làm gì."}, {"text": "Trời sau mưa trong hẳn. Bậu cửa sổ có một lớp bụi mỏng, in dấu ngón tay ai từ trước.\n\n(Có thể lau bậu cửa rồi ngồi đó một lúc.)"}]},
+		"gone": {"pose": "phone", "text": "Màn hình sạch trơn. An biết tin nhắn vẫn còn ở trong đó, chỉ là không hiện lên nữa.", "next": "eve"},
+		"eve_1": {"text": "Ba người thả tim. Câu chuyện chạy tiếp sang món lẩu. Từ chối xong, buổi tối vẫn còn nguyên.", "next": "after"},
+		"eve_2": {"text": "Có người gửi bản đồ, có người gửi ảnh cái nồi. Xa quá nên An không đi. Nhưng từ nay cả nhóm biết An có đọc.", "next": "after"},
+		"eve_3": {"text": "Yên hẳn. Chấm đỏ trên biểu tượng vẫn tăng, không kêu.", "next": "after"},
+		"eve": {"pose": "phone", "text": "Nhóm chat công ty rủ nhau đi ăn tối. Mười hai tin nhắn trong hai phút.", "choices": [
+			{"text": "“Em xin phép hôm khác ạ.”", "next": "eve_1", "effects": [["add", "flags.honest", 1], ["stress", -3]]},
+			{"text": "Hỏi: “Mình ăn ở đâu vậy mọi người?”", "next": "eve_2", "effects": [["open", 1]]},
+			{"text": "Tắt thông báo cả nhóm", "next": "eve_3", "effects": [["close", 1], ["stress", -2]]}
+		]}
+	},
+	"phone": [
+		{"if": [["flags.linh_reply", "==", "later"]], "thread": "linh", "label": "Trả lời chị Linh", "ref": "linh_late"}
+	],
+	"night": [
+		{"if": [["flags.linh_reply", "==", "later"]], "text": "Trong danh bạ có thêm một dòng.\n\n“Có một người mình có thể hỏi. Khi nào muốn.”"},
+		{"text": "An cắm sạc, úp điện thoại xuống.\n\n“Có một người mình có thể hỏi.”"}
+	],
+	"journal": [
+		{"if": [["flags.linh_reply", "==", "asked"]], "text": "Đối soát là so với file kho gửi sáng thứ hai. Hỏi rồi mới biết."},
+		{"text": "Người ngồi bàn bên tên là Linh."}
+	]
+}

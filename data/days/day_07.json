@@ -1,0 +1,59 @@
+{
+	"title": "Tuần đầu đã qua",
+	"weekday": "Chủ nhật",
+	"weather": "clear",
+	"weather_text": "trời quang",
+	"nodes": {
+		"start": {"text": "Chủ nhật. An gom rác đem đổ. Trong túi có một vỏ hộp sữa, vài tờ giấy nháp và cuộn băng keo của thùng thứ nhất. Một tuần gói lại vừa một túi nhỏ.", "variants": [{"if": [["dishes.noodle", ">=", 2]], "text": "Chủ nhật. An gom rác đem đổ. Trong túi có mấy vỏ gói mì, xếp chồng lên nhau ngay ngắn đến buồn cười. Mỗi vỏ là một tối. An nhớ được tối nào ăn vội, tối nào có thêm trứng."}, {"if": [["counts.shower", ">=", 2]], "text": "Chủ nhật. Chiếc khăn tắm phơi cạnh cửa đã khô, được gấp làm tư từ lúc nào. An không nhớ mình gấp. Chắc tay tự làm trong lúc nghĩ chuyện khác."}, {"if": [["counts.tidy", ">=", 1]], "text": "Chủ nhật. An đi từ cửa vào đến nệm mà không phải bước qua thứ gì. Đầu tuần thì phải lách. An đi lại một lần nữa để chắc là mình không nhớ nhầm."}], "next": "choose"},
+		"choose": {"text": "Trời còn sáng thêm một lúc nữa.", "choices": [
+			{"text": "Ghé bà bán cây", "next": "granny", "effects": [["open", 1], ["put", "flags.day7", "granny"]]},
+			{"text": "Chụp một góc phòng gửi mẹ", "next": "photo", "effects": [["open", 1], ["put", "flags.day7", "photo"], ["photo"]]},
+			{"text": "Viết một dòng vào sổ", "next": "write", "effects": [["put", "flags.day7", "write"]]},
+			{"text": "Không đi đâu, cũng không viết gì", "next": "idle", "effects": [["put", "flags.day7", "rest"], ["stress", -3]]}
+		]},
+		"granny": {"bg": "alley", "speaker": "Bà bán cây", "text": "“À, người trong ngõ đây mà.”", "variants": [{"if": [["plant.owned", "==", true], ["plant.health", "==", "attention"]], "text": "“Cây sao rồi? … Ừ, nghe là biết. Chọc tay xuống đất rồi hẵng tưới. Bà bán cây bốn chục năm còn tưới lố, huống gì con.”"}, {"if": [["plant.owned", "==", true]], "text": "“Cây sao rồi? Còn đứng thẳng là được. Nó không cần con ngồi canh đâu, nó có đi đâu mà canh.”"}, {"if": [["plant.owned", "==", false]], "text": "“À, người trong ngõ đây mà. Đi làm về mệt không? Cái chậu bé hôm nọ vẫn còn, chẳng ai rước.”"}], "choices": [
+			{"if": [["plant.owned", "==", false]], "text": "“Vậy con rước nó.”", "price": 30, "next": "late_place", "effects": [["buy_plant"]]},
+			{"if": [["plant.owned", "==", false]], "text": "“Con ghé chào bà thôi ạ.”", "next": "granny_bye"},
+			{"if": [["plant.owned", "==", true]], "text": "“Dạ, để con xem đất trước.”", "next": "granny_bye"},
+			{"text": "“Nó khỏe hơn con bà ơi.”", "next": "granny_bye", "effects": [["open", 1], ["add", "flags.honest", 1]], "if": [["plant.owned", "==", true]]}
+		]},
+		"granny_bye": {"bg": "alley", "speaker": "Bà bán cây", "text": "“Ừ. Mai bà nghỉ, đầu gối nó đòi nghỉ. Mốt bà lại ngồi.”", "next": "end", "effects": [["mem", "granny", "Đầu ngõ có một bà cụ nhớ mặt mình."], ["stress", -3]]},
+		"late_place": {"mini": {"kind": "carry", "title": "Bê cái chậu về phòng"}, "text": "An bê cái chậu về, đi chậm hơn mọi ngày. Đặt ở đâu đây?", "choices": [
+			{"text": "Bậu cửa sổ", "next": "late_hello", "effects": [["put", "plant.pos", "sill"]]},
+			{"text": "Góc bàn phía cửa sổ", "next": "late_hello", "effects": [["put", "plant.pos", "table"]]}
+		]},
+		"late_hello": {"speaker": "An", "text": "“Gai. Chào mày.”\nCâu đó nghe to hơn An tưởng.\n\n(Chạm vào Gai để xem đất. Đất khô mới cần tưới.)", "next": "end", "effects": [["mem", "plant", "Chủ nhật tuần đầu, An mang Gai về và chào nó thành tiếng."], ["stress", -3]]},
+		"photo": {"mini": {"kind": "photo", "title": "Chụp căn phòng"}, "pose": "phone", "text": "An lùi sát vào cửa mới lấy được hết căn phòng. Chụp ba tấm, chọn tấm ít nghiêng nhất rồi gửi.", "next": "photo_reply", "effects": [["msg", "mom", "Gọn gàng ghê. Cửa sổ quay hướng nào đấy con?"], ["mem", "room_photo", "Tấm ảnh căn phòng đầu tiên gửi cho mẹ."], ["stress", -4]]},
+		"photo_reply": {"speaker": "Mẹ", "pose": "phone", "text": "“Gọn gàng ghê. Cửa sổ quay hướng nào đấy con?”\nAn không biết. An mở la bàn trên điện thoại ra xem, rồi thấy hơi buồn cười.", "choices": [
+			{"text": "“Hướng tây mẹ ạ. Chiều có nắng một lúc.”", "next": "end", "effects": [["reply", "mom", "Hướng tây mẹ ạ. Chiều có nắng một lúc."]]},
+			{"text": "“Con cũng mới biết. Hướng tây ạ.”", "next": "end", "effects": [["add", "flags.honest", 1], ["reply", "mom", "Con cũng mới biết. Hướng tây ạ."]]},
+			{"text": "Chụp luôn cái la bàn gửi qua", "next": "end", "effects": [["stress", -2], ["reply", "mom", "(ảnh: cái la bàn chỉ hướng tây)"]]}
+		]},
+		"write": {"pose": "sit", "text": "An cầm bút một lúc lâu. Viết gì bây giờ?", "choices": [
+			{"text": "“Mình thích lúc vừa tháo giày xong.”", "next": "write_done", "effects": [["put", "flags.week_line", "shoes"], ["mem", "week_line", "“Mình thích lúc vừa tháo giày xong.”"], ["stress", -4]]},
+			{"text": "“Mình nghe được tiếng nhà bên nấu cơm.”", "next": "write_done", "effects": [["put", "flags.week_line", "rice"], ["mem", "week_line", "“Mình nghe được tiếng nhà bên nấu cơm.”"], ["stress", -4]]},
+			{"text": "“Tuần này dài.”", "next": "write_done", "effects": [["put", "flags.week_line", "long"], ["mem", "week_line", "“Tuần này dài.”"], ["stress", -4]]}
+		]},
+		"write_done": {"text": "Một dòng. An đọc lại, không gạch đi.", "next": "end"},
+		"end": {"text": "Trời tối hẳn. Phòng sáng đèn, lần này chỉ chớp một cái."},
+		"idle_1": {"pose": "tidy", "text": "Một chương trình đố vui. An trả lời đúng ba câu, không ai biết.", "next": "end"},
+		"idle_2": {"pose": "tidy", "text": "Tủ lạnh nhà bên. Quạt. Một chiếc xe. Tiếng mình thở. Bốn.", "next": "end"},
+		"idle_3": {"pose": "tidy", "text": "Lúc tỉnh dậy, má in nguyên một đường ron gạch.", "next": "end"},
+		"idle": {"pose": "tidy", "text": "An nằm luôn xuống sàn. Gạch mát. Trần nhà từ đây trông xa hơn từ nệm.", "choices": [
+			{"text": "Nằm nghe nhà bên xem tivi", "next": "idle_1", "effects": [["stress", -3]]},
+			{"text": "Đếm xem trong phòng có mấy tiếng động", "next": "idle_2", "effects": [["stress", -3]]},
+			{"text": "Ngủ quên một lát", "next": "idle_3", "effects": [["stress", -4]]}
+		]}
+	},
+	"night": [
+		{"text": "Vẫn cái trần nhà có vệt ố hình quạt nan.\n\n“Một tuần rồi. Mình đã về đây bảy lần.”"}
+	],
+	"journal": [
+		{"if": [["flags.week_line", "==", "shoes"]], "text": "Mình thích lúc vừa tháo giày xong."},
+		{"if": [["flags.week_line", "==", "rice"]], "text": "Mình nghe được tiếng nhà bên nấu cơm."},
+		{"if": [["flags.week_line", "==", "long"]], "text": "Tuần này dài."},
+		{"if": [["flags.day7", "==", "photo"]], "text": "Cửa sổ phòng mình quay hướng tây."},
+		{"if": [["flags.day7", "==", "rest"]], "text": "Chủ nhật. Nằm trên sàn, gạch mát."},
+		{"text": "Một tuần rồi. Bà bán cây nhớ mặt mình."}
+	]
+}

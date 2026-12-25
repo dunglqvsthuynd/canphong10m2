@@ -1,0 +1,16 @@
+{"nodes": {
+	"start": {"bg": "alley", "speaker": "Bà bán cây", "text": "“Đi đâu đấy? À, ra đây chơi.”", "variants": [
+		{"if": [["plant.owned", "==", true], ["plant.over", ">=", 1]], "text": "“Đất còn ướt mà tưới thì rễ nó ngộp. Để yên vài hôm là nó tự đỡ, con khỏi làm gì hết.”"},
+		{"if": [["plant.owned", "==", true], ["plant.moisture", "<", 30]], "text": "“Đất tơi ra rồi hả? Thì tưới một lần cho đẫm, xong quên nó đi vài hôm.”"},
+		{"if": [["plant.owned", "==", true]], "text": "“Đất còn ẩm thì khỏi tưới. Có tay thì để tay làm việc khác.”"},
+		{"text": "“Cái chậu bé vẫn còn đây. Ba mươi xu, không nói thách.”"}
+	], "choices": [
+		{"if": [["plant.owned", "==", false]], "text": "Mua chậu nhỏ nhất", "price": 30, "next": "place", "effects": [["open", 1], ["buy_plant"]]},
+		{"text": "Chào bà rồi về", "effects": [["put", "flags.granny_asked", true]]}
+	]},
+	"place": {"text": "An mang chậu cây về phòng. Có hai chỗ đủ sáng.", "choices": [
+		{"text": "Bậu cửa sổ", "next": "hello", "effects": [["put", "plant.pos", "sill"]]},
+		{"text": "Góc bàn phía cửa sổ", "next": "hello", "effects": [["put", "plant.pos", "table"]]}
+	]},
+	"hello": {"speaker": "An", "text": "“…Gai. Gọi là Gai nhé.”\nRồi rất khẽ: “Chào mày.”\n\n(Chạm vào Gai để xem đất. Đất khô mới cần tưới, không phải ngày nào cũng tưới.)", "effects": [["mem", "plant", "Một buổi tối, An mang Gai về và nói: “Chào mày.”"]]}
+}}

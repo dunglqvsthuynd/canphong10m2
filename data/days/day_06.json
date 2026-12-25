@@ -1,0 +1,32 @@
+{
+	"title": "Thứ bảy không cần kế hoạch lớn",
+	"weekday": "Thứ bảy",
+	"weather": "sunset",
+	"weather_text": "nắng muộn",
+	"nodes": {
+		"start": {"text": "Thứ bảy. An dậy muộn, đi bộ ra đầu ngõ mua bánh mì rồi đi thêm một vòng không vì lý do gì. Chiều về, trong tay có một tờ rao đồ cũ của nhà nào đó cuối xóm sắp chuyển đi.", "next": "flyer", "effects": [["put", "flags.flyer", true]]},
+		"flyer": {"text": "Chữ viết tay, có vẽ hình minh họa hơi méo: một tấm thảm, một bức tranh nhỏ, một chiếc đệm ngồi. Cuối tờ ghi: “Ai lấy thì gõ cửa, không lấy cũng gõ chơi được.”", "choices": [
+			{"text": "Xem kỹ tờ rao", "next": "look", "effects": [["shop"]]},
+			{"text": "Chưa cần thêm gì", "next": "none", "effects": [["put", "flags.kept_empty", true]]}
+		]},
+		"look": {"mini": {"kind": "pairs", "title": "Tờ rao đồ cũ"}, "text": "Tờ rao để ở cạnh cửa. Tuần này hay tuần sau ghé cũng được, họ chưa đi ngay.", "next": "eve"},
+		"none": {"mini": {"kind": "catch", "title": "Gió lùa vào phòng", "after": true, "look": "paper", "line": "catch_paper", "guide": "Chạm vào từng tờ giấy trước khi nó bay mất."}, "text": "An gấp tờ rao để cạnh cửa rồi mở toang cửa sổ. Gió vào được tận góc trong cùng, vì chẳng có gì chắn. Phòng trống có cái hay của phòng trống: nắng muốn nằm đâu thì nằm.", "next": "eve"},
+		"eve_1": {"text": "Mẹ bắt máy, bảo gọi nhầm. Rồi hai mẹ con nói thêm hai mươi phút về một cuộc gọi nhầm."},
+		"eve_2": {"text": "“Ừ, lười đi con.” Mẹ trả lời nhanh tới mức An bật cười."},
+		"eve_3": {"text": "Tấm nệm nuốt luôn tiếng rung lần thứ hai."},
+		"eve": {"pose": "phone", "text": "Điện thoại có một cuộc gọi nhỡ của mẹ, từ lúc An còn đi dạo.", "choices": [
+			{"text": "Gọi lại", "next": "eve_1", "effects": [["open", 1], ["stress", -3]]},
+			{"text": "Nhắn: “Con đang lười, mai con gọi nha.”", "next": "eve_2", "effects": [["add", "flags.honest", 1], ["stress", -3]]},
+			{"text": "Lật úp máy xuống nệm", "next": "eve_3", "effects": [["close", 1]]}
+		]}
+	},
+	"night": [
+		{"if": [["items.rug", "!=", ""], ["items.rug", "!=", "stored"]], "text": "An nằm trên nệm, thò một chân xuống chạm vào tấm thảm. Còn ấm nắng.\n\n“Không đi đâu cũng có thể là một ngày nghỉ.”"},
+		{"if": [["items.painting", "!=", ""], ["items.painting", "!=", "stored"]], "text": "Con đường trong tranh không biết dẫn đi đâu. Tối nay khỏi cần biết.\n\n“Không đi đâu cũng có thể là một ngày nghỉ.”"},
+		{"text": "Cả ngày An nói đúng hai câu, đều với người bán bánh mì.\n\n“Không đi đâu cũng có thể là một ngày nghỉ.”"}
+	],
+	"journal": [
+		{"if": [["turns", "==", 3], ["items.rug", "==", ""], ["items.painting", "==", ""], ["items.cushion", "==", ""]], "text": "Thứ bảy. Không làm gì cả. Thật sự không làm gì cả."},
+		{"text": "Thứ bảy. Không đi đâu cũng có thể là một ngày nghỉ."}
+	]
+}
