@@ -103,6 +103,8 @@ REA MCP không có trong phiên. REA CLI thử chạy nhưng không khởi độ
 
 ## 7. Kế hoạch tiếp theo — chưa triển khai
 
+Người dùng đã làm rõ: **không cần chơi hết; chơi để biết cách game vận hành rồi áp dụng**. Vòng chơi thử hiện tại đủ để bắt đầu các thay đổi dưới đây. Không coi việc chưa hoàn thành Chương I là lý do trì hoãn triển khai.
+
 1. Tách trạng thái khám xét, chọn đồ, cận cảnh, đang chạy hoạt cảnh và đang giải đố; tránh mở lại màn khi chỉ chọn đồ.
 2. Làm một thanh túi đồ dùng chung cho cảnh rộng và cảnh gần; nút kính lúp mở thẻ quan sát riêng.
 3. Chạy hoạt cảnh dùng đồ trong góc nhìn đang chơi. Đầu chìa, bấc đèn và vùng tác động lấy từ tọa độ thật của ảnh.

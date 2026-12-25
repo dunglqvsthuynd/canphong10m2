@@ -17,7 +17,10 @@ Người dùng thấy vị trí và thao tác vẫn chưa giống cách chơi mo
 - [x] Cài bản tham chiếu 1.6.2 lên TECNO; người dùng đã tự tải xong tài nguyên.
 - [x] Chơi qua phần ván/xe sa lầy, vào Chương I; thử thẻ vật phẩm, gợi ý, chọn đồ, dùng đồ, cận cảnh, menu, lịch, mở tủ và xem búp bê/khóa.
 - [x] Viết ghi chép chi tiết: [docs/PAPER-BRIDE-REFERENCE.md](docs/PAPER-BRIDE-REFERENCE.md).
+- [x] Người dùng xác nhận chỉ cần chơi để hiểu và áp dụng, **không cần chơi hết game tham chiếu**. Phần thử hiện có đủ để bắt đầu vòng chỉnh UI đầu tiên; ưu tiên triển khai, không tiếp tục chơi dài chỉ để hoàn thành chương.
 - [ ] Chưa giải xong ổ khóa đầu, chưa chơi hết Chương I hoặc các chương sau.
+
+Dòng trên ghi giới hạn bằng chứng, không phải yêu cầu phải chơi tiếp trước khi làm UI.
 - [ ] Chưa triển khai bản UI tiếp theo sau khi chơi tham chiếu. Bản 1.2 vẫn mở màn hoạt cảnh riêng; đây chính là phần phải đổi.
 
 ## Việc tiếp theo theo ưu tiên
